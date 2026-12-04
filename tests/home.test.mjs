@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 const html = readFileSync(new URL("../dist/index.html", import.meta.url), "utf8");
+const data = readFileSync(new URL("../dist/data-evaluation/index.html", import.meta.url), "utf8");
+const applied = readFileSync(new URL("../dist/applied-research/index.html", import.meta.url), "utf8");
 const speak = readFileSync(new URL("../dist/work/speak/index.html", import.meta.url), "utf8");
 const cname = readFileSync(new URL("../dist/CNAME", import.meta.url), "utf8").trim();
 const source = readFileSync(new URL("../src/content/site.ts", import.meta.url), "utf8");
@@ -33,23 +35,36 @@ test("custom domain file", () => {
 	assert.equal(cname, "covelointelligence.com");
 });
 
-test("home page states both lines of work and the contact", () => {
-	assert.match(html, /A standard for the data\. A target for the use\./);
-	assert.match(html, /We audit training and evaluation data/);
-	assert.match(html, /research priorities, alignment targets/);
-	assert.match(html, /Data and evaluation/);
-	assert.match(html, /Applied AI research alignment/);
+test("home hero spans both lines and the tabs are top-level links", () => {
+	assert.match(html, /The data, and the use\./);
+	assert.match(html, /Audits, standards, and evals for the data/);
+	assert.match(html, /language, market, and users/);
+	assert.match(html, /href="\/data-evaluation"/);
+	assert.match(html, /href="\/applied-research"/);
+	assert.match(html, /Data &amp; Evaluation/);
+	assert.match(html, /Applied AI Research/);
 	assert.match(html, /Selected work/);
 	assert.match(html, /href="\/work\/speak"/);
-	assert.match(html, /Work with us/);
 	assert.match(html, /mailto:contact@covelointelligence\.com/);
 });
 
-test("Speak note stays concrete", () => {
+test("each area page marks its own tab", () => {
+	assert.match(data, /href="\/data-evaluation" aria-current="page"/);
+	assert.match(data, /Data audits/);
+	assert.doesNotMatch(data, /href="\/applied-research" aria-current="page"/);
+	assert.match(applied, /href="\/applied-research" aria-current="page"/);
+	assert.match(applied, /Research priorities/);
+	assert.match(applied, /Selected work/);
+	assert.match(applied, /href="\/work\/speak"/);
+	assert.doesNotMatch(applied, /href="\/data-evaluation" aria-current="page"/);
+});
+
+test("Speak note stays concrete and tied to applied research", () => {
 	assert.match(speak, /Simplified Chinese/);
 	assert.match(speak, /mainland China/);
 	assert.match(speak, /Chinese-language alignment and evaluation/);
 	assert.match(speak, /go-to-market decisions/);
+	assert.match(speak, /href="\/applied-research"/);
 	assert.doesNotMatch(speak, /<img[^>]+speak/i);
 	for (const pattern of banned) {
 		assert.doesNotMatch(speak, pattern);
@@ -60,10 +75,12 @@ test("copy stays off the retired lines", () => {
 	for (const pattern of banned) {
 		assert.doesNotMatch(source, pattern);
 		assert.doesNotMatch(html, pattern);
+		assert.doesNotMatch(data, pattern);
+		assert.doesNotMatch(applied, pattern);
 	}
 });
 
 test("canonical and title", () => {
-	assert.match(html, /<title>Covelo Intelligence — Data, evaluation, and applied alignment<\/title>/);
+	assert.match(html, /<title>Covelo Intelligence — The data, and the use<\/title>/);
 	assert.match(html, /rel="canonical" href="https:\/\/covelointelligence\.com\/"/);
 });

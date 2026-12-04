@@ -1,0 +1,19 @@
+---
+import Arrow from "./Arrow.astro";
+import { mailto, site } from "../content/site";
+---
+
+<section class="contact" id={site.contact.id} aria-labelledby="contact-title">
+	<div class="frame">
+		<p class="section-label">{site.contact.label}</p>
+		<h2 class="contact-title" id="contact-title">{site.contact.title}</h2>
+		<p class="intro">{site.contact.text}</p>
+		<div class="hero-actions">
+			<a class="button" href={mailto}>
+				{site.cta.label}
+				<Arrow />
+			</a>
+			<a class="quiet" href={mailto}>{site.email}</a>
+		</div>
+	</div>
+</section>

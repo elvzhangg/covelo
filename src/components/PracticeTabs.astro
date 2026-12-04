@@ -1,0 +1,118 @@
+---
+import { currentPath, site } from "../content/site";
+
+interface Props {
+	prominent?: boolean;
+}
+
+const { prominent = false } = Astro.props;
+const path = currentPath(Astro.url.pathname);
+---
+
+<nav class:list={["practice-tabs", prominent && "practice-tabs--prominent"]} aria-label="Lines of work">
+	{
+		site.areas.map((area) => (
+			<a href={area.href} aria-current={path === area.href ? "page" : undefined}>
+				<span class="tab-name">{area.nav}</span>
+				{prominent && <span class="tab-blurb">{area.blurb}</span>}
+			</a>
+		))
+	}
+</nav>
+
+<style>
+	.practice-tabs {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+	}
+
+	a {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 0.2rem;
+		min-height: 44px;
+		padding: 0.65rem 0.75rem;
+		color: var(--muted);
+		font-size: 0.78rem;
+		font-weight: 500;
+		letter-spacing: 0.01em;
+		line-height: 1.25;
+		text-align: center;
+		text-decoration: none;
+		cursor: pointer;
+		background: #fff;
+		box-shadow: inset 0 -2px 0 transparent;
+	}
+
+	a + a {
+		box-shadow: inset 1px 0 0 var(--line);
+	}
+
+	a:hover {
+		color: var(--ink);
+		background: rgba(25, 25, 23, 0.03);
+	}
+
+	a[aria-current="page"] {
+		color: var(--ink);
+		font-weight: 600;
+		background: var(--bg-wash);
+		box-shadow: inset 0 -2px 0 var(--ink);
+	}
+
+	a[aria-current="page"] + a {
+		box-shadow: inset 1px 0 0 var(--line), inset 0 -2px 0 transparent;
+	}
+
+	a + a[aria-current="page"] {
+		box-shadow: inset 1px 0 0 var(--line), inset 0 -2px 0 var(--ink);
+	}
+
+	.tab-blurb {
+		display: none;
+	}
+
+	.practice-tabs--prominent {
+		margin-top: 2.25rem;
+		border: 1px solid var(--line-strong);
+	}
+
+	.practice-tabs--prominent a {
+		align-items: flex-start;
+		min-height: 5.5rem;
+		padding: 1rem 1.1rem 1.05rem;
+		text-align: left;
+	}
+
+	.practice-tabs--prominent .tab-name {
+		font-family: var(--serif);
+		font-size: clamp(1.15rem, 2vw, 1.45rem);
+		font-weight: 500;
+		letter-spacing: -0.03em;
+		line-height: 1.15;
+		color: var(--ink);
+	}
+
+	.practice-tabs--prominent .tab-blurb {
+		display: block;
+		max-width: 28rem;
+		color: var(--ink-soft);
+		font-family: var(--sans);
+		font-size: 0.92rem;
+		font-weight: 400;
+		letter-spacing: 0;
+		line-height: 1.45;
+	}
+
+	.practice-tabs--prominent a[aria-current="page"] .tab-name {
+		font-weight: 560;
+	}
+
+	@media (max-width: 640px) {
+		.practice-tabs--prominent a {
+			min-height: 6.5rem;
+			padding: 0.85rem 0.8rem;
+		}
+	}
+</style>

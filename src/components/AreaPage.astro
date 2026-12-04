@@ -1,0 +1,46 @@
+---
+import ContactSection from "./ContactSection.astro";
+import SelectedWork from "./SelectedWork.astro";
+import { site } from "../content/site";
+import Base from "../layouts/Base.astro";
+
+interface Props {
+	id: "data" | "applied";
+}
+
+const { id } = Astro.props;
+const area = site.areas.find((item) => item.id === id);
+if (!area) {
+	throw new Error(`Unknown area: ${id}`);
+}
+---
+
+<Base title={area.pageTitle} description={area.description}>
+	<section class="hero" aria-labelledby="area-title">
+		<div class="frame">
+			<p class="eyebrow">{area.nav}</p>
+			<h1 id="area-title">{area.title}</h1>
+			<p class="lede">{area.lede}</p>
+		</div>
+	</section>
+	<section class="section" aria-labelledby="kinds-title">
+		<div class="frame">
+			<h2 id="kinds-title" class="sr-only">Kinds of work</h2>
+			<ol class="services">
+				{
+					area.kinds.map((item, index) => (
+						<li class="service">
+							<span class="service-index">{String(index + 1).padStart(2, "0")}</span>
+							<div>
+								<h3>{item.title}</h3>
+								<p>{item.text}</p>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+	</section>
+	{id === "applied" && <SelectedWork />}
+	<ContactSection />
+</Base>

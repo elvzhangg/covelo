@@ -1,0 +1,42 @@
+---
+import Arrow from "./Arrow.astro";
+import { site } from "../content/site";
+---
+
+<section class="section" id={site.selected.id} aria-labelledby="selected-title">
+	<div class="frame">
+		<p class="section-label">{site.selected.label}</p>
+		<p class="kicker">
+			<a href="/applied-research">{site.selected.kicker}</a>
+		</p>
+		<h2 id="selected-title">{site.selected.title}</h2>
+		<p class="intro">{site.selected.text}</p>
+		<p class="case-link">
+			<a class="quiet" href={site.selected.href}>
+				{site.selected.link}
+				<Arrow />
+			</a>
+		</p>
+	</div>
+</section>
+
+<style>
+	.kicker {
+		margin: 0.85rem 0 0;
+		font-family: var(--sans);
+		font-size: 0.75rem;
+		font-weight: 520;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.kicker a {
+		color: var(--accent);
+		text-decoration: none;
+	}
+
+	.kicker a:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+</style>

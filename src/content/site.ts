@@ -12,50 +12,73 @@ export const site = {
 	url: "https://covelointelligence.com",
 	domain: "covelointelligence.com",
 	email: "contact@covelointelligence.com",
-	title: "Covelo Intelligence — Data, evaluation, and applied alignment",
+	title: "Covelo Intelligence — The data, and the use",
 	description:
-		"Covelo audits training and evaluation data, designs the tests that measure models on real tasks, and turns how a product is used into research priorities, alignment targets, and launch criteria.",
-	nav: [
-		{ href: "#work", label: "Work" },
-		{ href: "#selected", label: "Selected" },
-		{ href: "#approach", label: "Approach" },
-	],
+		"Audits, standards, and evals for the data models train and get tested on. Research priorities, alignment targets, and launch criteria taken from how a product is used.",
 	cta: {
 		label: "Work with us",
 	},
 	hero: {
 		eyebrow: "Covelo Advisors Limited",
-		title: "A standard for the data. A target for the use.",
-		lede: "We audit training and evaluation data, set its standards and provenance, and design the tests that measure a model on real tasks. With application teams, we turn how a product is actually used — the language, the market, the user — into research priorities, alignment targets, and the criteria a launch has to meet.",
+		title: "The data, and the use.",
+		lede: "Audits, standards, and evals for the data models train and get tested on. Research priorities, alignment targets, and launch criteria taken from how a product is used — language, market, and users.",
 	},
-	practices: {
-		id: "work",
-		label: "Work",
-		title: "Two lines of work",
-		items: [
-			{
-				title: "Data and evaluation",
-				text: "Audits of the data used to train and to test models, the standard and provenance that data has to meet, and evals that measure a model on real tasks.",
-				points: [
-					"Audit training and evaluation sets for what the records contain, and where they are thin, stale, or distorted.",
-					"Define scope, freshness, and provenance, including the line between a source and a claim drawn from it.",
-					"Design the task, the standard of correctness, and the grader, then measure how a model does.",
-				],
-			},
-			{
-				title: "Applied AI research alignment",
-				text: "With application teams, turn how a product is used by real people — in a language, in a market — into what the research should chase and what the model is aligned to.",
-				points: [
-					"Translate that use into research priorities.",
-					"Set alignment targets and evaluation criteria from the use, not from a generic benchmark.",
-					"Carry the same criteria into go-to-market decisions: what the model has to get right for a launch.",
-				],
-			},
-		],
-	},
+	areas: [
+		{
+			id: "data",
+			href: "/data-evaluation",
+			nav: "Data & Evaluation",
+			title: "Data & Evaluation",
+			pageTitle: "Data & Evaluation — Covelo Intelligence",
+			description:
+				"Audits of training and evaluation data, standards and provenance, and tests that measure a model on real tasks.",
+			lede: "Audits of the data used to train and to test models, the standard and provenance that data has to meet, and evals that measure a model on real tasks.",
+			blurb: "Audits, standards, and tests on real tasks.",
+			kinds: [
+				{
+					title: "Data audits",
+					text: "We audit the sets a team trains and tests on: what the records contain, and where they are thin, stale, or distorted.",
+				},
+				{
+					title: "Standards and provenance",
+					text: "Scope, freshness, and the line between a source and a claim drawn from it, written so a team can hold its own data and its suppliers' data to the same bar.",
+				},
+				{
+					title: "Evaluation design",
+					text: "The task, the standard of correctness, and the grader. Then a measure of how a model does on that task.",
+				},
+			],
+		},
+		{
+			id: "applied",
+			href: "/applied-research",
+			nav: "Applied AI Research",
+			title: "Applied AI Research",
+			pageTitle: "Applied AI Research — Covelo Intelligence",
+			description:
+				"How a product is used — language, market, users — turned into research priorities, alignment targets, evaluation criteria, and launch decisions.",
+			lede: "How a product is actually used, by real people, in a language and a market, turned into what the research should chase and what the model is aligned to.",
+			blurb: "Use, turned into research and launch criteria.",
+			kinds: [
+				{
+					title: "Research priorities",
+					text: "From the way a product is used to the questions the research takes up next.",
+				},
+				{
+					title: "Alignment targets",
+					text: "What the model is held to in that language and that market, rather than a generic score.",
+				},
+				{
+					title: "Launch criteria",
+					text: "The same targets carried into go-to-market decisions: what has to be true of the model before a launch.",
+				},
+			],
+		},
+	],
 	selected: {
 		id: "selected",
 		label: "Selected work",
+		kicker: "Applied AI Research",
 		title: "Speak",
 		text: "Speak is an AI language-learning app: phrases people actually use, practiced until they are natural, then tried in conversation with a tutor model. Covelo works with Speak on Chinese-language alignment and evaluation of those models, and on the criteria behind a China go-to-market.",
 		href: "/work/speak",
@@ -66,7 +89,8 @@ export const site = {
 		title: "Speak — Covelo Intelligence",
 		description:
 			"Covelo works with Speak on Chinese-language alignment and evaluation of its tutoring models, and on the criteria behind a China go-to-market.",
-		eyebrow: "Selected work",
+		eyebrow: "Applied AI Research",
+		eyebrowHref: "/applied-research",
 		name: "Speak",
 		context: [
 			"Speak is an AI language-learning app built to get people speaking. Lessons teach the phrases people actually use, practice repeats those patterns until they are natural, and a tutor model then holds a conversation and comments on pronunciation and phrasing.",
@@ -109,3 +133,8 @@ export const site = {
 } as const;
 
 export const mailto = `mailto:${site.email}`;
+
+export function currentPath(pathname: string) {
+	if (pathname.length > 1 && pathname.endsWith("/")) return pathname.slice(0, -1);
+	return pathname;
+}

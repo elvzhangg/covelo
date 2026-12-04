@@ -1,6 +1,9 @@
 ---
-import { mailto, site } from "../content/site";
+import { currentPath, mailto, site } from "../content/site";
 import Logo from "./Logo.astro";
+import PracticeTabs from "./PracticeTabs.astro";
+
+const path = currentPath(Astro.url.pathname);
 ---
 
 <header class="site-header">
@@ -8,16 +11,19 @@ import Logo from "./Logo.astro";
 		<a class="brand" href="/" aria-label="Covelo Intelligence, home">
 			<Logo />
 		</a>
-		<nav aria-label="Primary">
+		<nav class="desktop-tabs" aria-label="Lines of work">
 			{
-				site.nav.map((item) => (
-					<a class="nav-link" href={item.href}>
-						{item.label}
+				site.areas.map((area) => (
+					<a class="nav-link" href={area.href} aria-current={path === area.href ? "page" : undefined}>
+						{area.nav}
 					</a>
 				))
 			}
-			<a class="header-cta" href={mailto}>{site.cta.label}</a>
 		</nav>
+		<a class="header-cta" href={mailto}>{site.cta.label}</a>
+	</div>
+	<div class="mobile-tabs">
+		<PracticeTabs />
 	</div>
 </header>
 
@@ -36,7 +42,7 @@ import Logo from "./Logo.astro";
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
-		height: 100%;
+		height: 3.5rem;
 		width: min(1120px, calc(100% - 2.5rem));
 		margin: 0 auto;
 	}
@@ -47,10 +53,11 @@ import Logo from "./Logo.astro";
 		text-decoration: none;
 	}
 
-	nav {
-		display: flex;
+	.desktop-tabs {
+		display: none;
 		align-items: center;
-		gap: 0.1rem;
+		gap: 0.15rem;
+		margin-left: auto;
 	}
 
 	.nav-link,
@@ -60,23 +67,30 @@ import Logo from "./Logo.astro";
 		min-height: 36px;
 		padding: 0.35rem 0.7rem;
 		border-radius: 6px;
-		font-size: 0.75rem;
-		letter-spacing: 0.06em;
+		font-size: 0.78rem;
+		letter-spacing: 0.02em;
 		text-decoration: none;
 		cursor: pointer;
 	}
 
 	.nav-link {
-		color: var(--ink);
-		font-weight: 450;
+		color: var(--muted);
+		font-weight: 500;
+		box-shadow: inset 0 -2px 0 transparent;
+		border-radius: 0;
 	}
 
-	.nav-link:hover {
-		background: rgba(25, 25, 23, 0.05);
+	.nav-link:hover,
+	.nav-link[aria-current="page"] {
+		color: var(--ink);
+	}
+
+	.nav-link[aria-current="page"] {
+		font-weight: 600;
+		box-shadow: inset 0 -2px 0 var(--ink);
 	}
 
 	.header-cta {
-		margin-left: 0.35rem;
 		background: var(--ink);
 		color: #fff;
 		font-weight: 520;
@@ -87,15 +101,23 @@ import Logo from "./Logo.astro";
 		background: var(--accent);
 	}
 
-	@media (min-width: 960px) {
+	.mobile-tabs {
+		width: min(1120px, calc(100% - 2.5rem));
+		margin: 0 auto;
+		border-top: 1px solid var(--line);
+	}
+
+	@media (min-width: 880px) {
 		.header-inner {
 			width: min(1120px, calc(100% - 4rem));
 			padding-inline: clamp(1.75rem, 3vw, 3rem);
 		}
-	}
 
-	@media (max-width: 720px) {
-		.nav-link {
+		.desktop-tabs {
+			display: flex;
+		}
+
+		.mobile-tabs {
 			display: none;
 		}
 	}

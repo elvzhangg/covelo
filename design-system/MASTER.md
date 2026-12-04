@@ -6,7 +6,7 @@ When a page-level note exists under `design-system/pages/`, it overrides this fi
 
 ## Offer, stated in the interface
 
-The hero spans two lines of work: data and evaluation, and applied alignment of research and models to how a product is used. Describe the work. Do not announce the firm or the engagement. Selected work is a short case with a link to its page. Do not add logos, metrics, or quotes there.
+The hero states both lines of work in one breath. Data & Evaluation and Applied AI Research are top-level routes, shown as tabs in the header (and as a switcher under the homepage hero). The active tab uses `aria-current="page"`. The Speak note stays on the homepage and on Applied AI Research. Do not add logos, metrics, or quotes there.
 
 Do not add pricing tables, signup forms, dashboards, or dataset browsers. Do not put a city, a country, or a person’s name on the page. The contact address is `contact@covelointelligence.com`.
 

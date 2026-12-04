@@ -6,7 +6,7 @@ Before editing, read `design-system/MASTER.md` and `src/content/site.ts`.
 
 ## What this site is
 
-Two lines of work, described directly:
+Two routes, linked as the top tabs (`/data-evaluation` and `/applied-research`):
 
 - Data and evaluation: audits of training and evaluation data, standards and provenance, evals on real tasks
 - Applied AI research alignment: how a product is used, turned into research priorities, alignment targets, evaluation criteria, and go-to-market decisions

@@ -8,7 +8,7 @@ const page = site.speak;
 <Base title={page.title} description={page.description}>
 	<article class="hero" aria-labelledby="speak-title">
 		<div class="frame">
-			<p class="eyebrow">{page.eyebrow}</p>
+			<p class="eyebrow"><a href={page.eyebrowHref}>{page.eyebrow}</a></p>
 			<h1 id="speak-title">{page.name}</h1>
 			<div class="prose speak-copy">
 				{page.context.map((paragraph) => <p>{paragraph}</p>)}
@@ -31,5 +31,15 @@ const page = site.speak;
 
 	h2 {
 		margin-top: 2.5rem;
+	}
+
+	.eyebrow a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.eyebrow a:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
 	}
 </style>

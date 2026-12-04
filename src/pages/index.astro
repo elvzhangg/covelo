@@ -1,5 +1,8 @@
 ---
 import Arrow from "../components/Arrow.astro";
+import ContactSection from "../components/ContactSection.astro";
+import PracticeTabs from "../components/PracticeTabs.astro";
+import SelectedWork from "../components/SelectedWork.astro";
 import { mailto, site } from "../content/site";
 import Base from "../layouts/Base.astro";
 ---
@@ -10,6 +13,7 @@ import Base from "../layouts/Base.astro";
 			<p class="eyebrow">{site.hero.eyebrow}</p>
 			<h1 id="hero-title">{site.hero.title}</h1>
 			<p class="lede">{site.hero.lede}</p>
+			<PracticeTabs prominent />
 			<div class="hero-actions">
 				<a class="button" href={mailto}>
 					{site.cta.label}
@@ -20,44 +24,7 @@ import Base from "../layouts/Base.astro";
 		</div>
 	</section>
 
-	<section class="section" id={site.practices.id} aria-labelledby="work-title">
-		<div class="frame">
-			<p class="section-label">{site.practices.label}</p>
-			<h2 id="work-title">{site.practices.title}</h2>
-			<ol class="services">
-				{
-					site.practices.items.map((item, index) => (
-						<li class="service">
-							<span class="service-index">{String(index + 1).padStart(2, "0")}</span>
-							<div>
-								<h3>{item.title}</h3>
-								<p>{item.text}</p>
-								<ul>
-									{item.points.map((point) => (
-										<li>{point}</li>
-									))}
-								</ul>
-							</div>
-						</li>
-					))
-				}
-			</ol>
-		</div>
-	</section>
-
-	<section class="section" id={site.selected.id} aria-labelledby="selected-title">
-		<div class="frame">
-			<p class="section-label">{site.selected.label}</p>
-			<h2 id="selected-title">{site.selected.title}</h2>
-			<p class="intro">{site.selected.text}</p>
-			<p class="case-link">
-				<a class="quiet" href={site.selected.href}>
-					{site.selected.link}
-					<Arrow />
-				</a>
-			</p>
-		</div>
-	</section>
+	<SelectedWork />
 
 	<section class="section" id={site.approach.id} aria-labelledby="approach-title">
 		<div class="frame">
@@ -73,18 +40,5 @@ import Base from "../layouts/Base.astro";
 		</div>
 	</section>
 
-	<section class="contact" id={site.contact.id} aria-labelledby="contact-title">
-		<div class="frame">
-			<p class="section-label">{site.contact.label}</p>
-			<h2 class="contact-title" id="contact-title">{site.contact.title}</h2>
-			<p class="intro">{site.contact.text}</p>
-			<div class="hero-actions">
-				<a class="button" href={mailto}>
-					{site.cta.label}
-					<Arrow />
-				</a>
-				<a class="quiet" href={mailto}>{site.email}</a>
-			</div>
-		</div>
-	</section>
+	<ContactSection />
 </Base>
