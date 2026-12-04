@@ -47,7 +47,8 @@ test("home hero spans both lines and the tabs are top-level links", () => {
 	assert.match(html, /href="\/work\/speak"/);
 	assert.match(html, /Work alongside teams at/);
 	assert.match(html, /alt="Speak"/);
-	assert.match(html, /alt="Simplify AI"/);
+	assert.match(html, /alt="Simplify"/);
+	assert.match(html, /simplify\.jobs/);
 	assert.match(html, /alt="Symbal"/);
 	assert.match(html, /alt="Midjourney"/);
 	assert.match(html, /Zero Out of Eight Is Not a Hard Task/);

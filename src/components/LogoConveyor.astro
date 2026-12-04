@@ -2,6 +2,8 @@
 import { site } from "../content/site";
 
 const logos = site.conveyor.logos;
+const copies = 8;
+const repeated = Array.from({ length: copies }, () => logos).flat();
 ---
 
 <section class="conveyor" aria-label={site.conveyor.label}>
@@ -10,10 +12,10 @@ const logos = site.conveyor.logos;
 		<div class="conveyor-track">
 			<ul>
 				{
-					logos.map((logo) => (
+					repeated.map((logo) => (
 						<li>
 							<a href={logo.href} target="_blank" rel="noreferrer noopener">
-								<img src={logo.src} alt={logo.name} />
+								<img src={logo.src} alt={logo.name} style={`--scale:${logo.scale}`} />
 							</a>
 						</li>
 					))
@@ -21,10 +23,10 @@ const logos = site.conveyor.logos;
 			</ul>
 			<ul aria-hidden="true">
 				{
-					logos.map((logo) => (
+					repeated.map((logo) => (
 						<li>
 							<a href={logo.href} tabindex="-1" target="_blank" rel="noreferrer noopener">
-								<img src={logo.src} alt="" />
+								<img src={logo.src} alt="" style={`--scale:${logo.scale}`} />
 							</a>
 						</li>
 					))
@@ -36,17 +38,18 @@ const logos = site.conveyor.logos;
 
 <style>
 	.conveyor {
-		padding: 1.35rem 0 0.4rem;
+		padding: 0.45rem 0 0.35rem;
 		border-top: 1px solid var(--line);
 	}
 
 	.conveyor-label {
 		width: min(1120px, calc(100% - 2.5rem));
-		margin: 0 auto 0.85rem;
+		margin: 0 auto 0.3rem;
 		color: var(--muted);
-		font-size: 0.72rem;
+		font-size: 0.68rem;
 		font-weight: 500;
 		letter-spacing: 0.14em;
+		line-height: 1;
 		text-transform: uppercase;
 	}
 
@@ -57,7 +60,7 @@ const logos = site.conveyor.logos;
 	.conveyor-track {
 		display: flex;
 		width: max-content;
-		animation: conveyor 36s linear infinite;
+		animation: conveyor 48s linear infinite;
 	}
 
 	.conveyor:hover .conveyor-track,
@@ -68,31 +71,26 @@ const logos = site.conveyor.logos;
 	ul {
 		display: flex;
 		align-items: center;
-		gap: 4.5rem;
+		gap: 1.6rem;
 		margin: 0;
-		padding: 0.35rem 2.25rem 0.7rem 0;
+		padding: 0.2rem 1.125rem 0.3rem 0;
 		list-style: none;
 	}
 
 	a {
 		display: flex;
 		align-items: center;
-		min-height: 44px;
+		justify-content: center;
+		height: 32px;
 		text-decoration: none;
 	}
 
-	img {
-		height: 28px;
+		img {
+		height: calc(22px * var(--scale, 1));
 		width: auto;
-		max-width: 9.5rem;
+		max-width: none;
 		object-fit: contain;
-		filter: grayscale(1) contrast(0.85);
-		opacity: 0.72;
-	}
-
-	a:hover img,
-	a:focus-visible img {
-		opacity: 1;
+		opacity: 0.82;
 	}
 
 	@keyframes conveyor {
@@ -107,28 +105,19 @@ const logos = site.conveyor.logos;
 		}
 	}
 
+	@media (max-width: 640px) {
+		ul {
+			gap: 1.25rem;
+		}
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		.conveyor-viewport {
-			overflow: visible;
+			overflow: hidden;
 		}
 
 		.conveyor-track {
 			animation: none;
-			flex-wrap: wrap;
-			justify-content: center;
-			width: min(1120px, calc(100% - 2.5rem));
-			margin: 0 auto;
-		}
-
-		ul[aria-hidden="true"] {
-			display: none;
-		}
-
-		ul {
-			flex-wrap: wrap;
-			justify-content: center;
-			gap: 2rem 3rem;
-			padding-bottom: 1rem;
 		}
 	}
 </style>
