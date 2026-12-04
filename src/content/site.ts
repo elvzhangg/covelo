@@ -12,9 +12,9 @@ export const site = {
 	url: "https://covelointelligence.com",
 	domain: "covelointelligence.com",
 	email: "contact@covelointelligence.com",
-	title: "Covelo Intelligence — The data, and the use",
+	title: "Covelo Intelligence — Evaluating and Aligning AI for Real-World Use",
 	description:
-		"Audits, standards, and evals for the data models train and get tested on. Research priorities, alignment targets, and launch criteria taken from how a product is used.",
+		"Audits, standards, and evals for the data models train and get tested on. Research priorities, alignment targets, and launch criteria set by a product's language, market, and users.",
 	cta: {
 		label: "Work with us",
 	},
@@ -43,14 +43,14 @@ export const site = {
 				name: "Midjourney",
 				src: "/logos/midjourney.svg",
 				href: "https://www.midjourney.com/",
-				scale: 1.38,
+				scale: 1.06,
 			},
 		],
 	},
 	hero: {
 		eyebrow: "Covelo Advisors Limited",
-		title: "The data, and the use.",
-		lede: "Audits, standards, and evals for the data models train and get tested on. Research priorities, alignment targets, and launch criteria taken from how a product is used — language, market, and users.",
+		title: "Evaluating and Aligning AI for Real-World Use",
+		lede: "Audits, standards, and evals for the data models train and get tested on. Research priorities, alignment targets, and launch criteria set by a product's language, market, and users.",
 	},
 	areas: [
 		{

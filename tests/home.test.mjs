@@ -35,7 +35,7 @@ test("custom domain file", () => {
 });
 
 test("home hero spans both lines and the tabs are top-level links", () => {
-	assert.match(html, /The data, and the use\./);
+	assert.match(html, /Evaluating and Aligning AI for Real-World Use/);
 	assert.match(html, /Audits, standards, and evals for the data/);
 	assert.match(html, /language, market, and users/);
 	assert.match(html, /href="\/data-evaluation"/);
@@ -93,6 +93,6 @@ test("copy stays off the retired lines", () => {
 });
 
 test("canonical and title", () => {
-	assert.match(html, /<title>Covelo Intelligence — The data, and the use<\/title>/);
+	assert.match(html, /<title>Covelo Intelligence — Evaluating and Aligning AI for Real-World Use<\/title>/);
 	assert.match(html, /rel="canonical" href="https:\/\/covelointelligence\.com\/"/);
 });

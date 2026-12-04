@@ -2,7 +2,7 @@
 title: Zero Out of Eight Is Not a Hard Task
 description: A 0% pass rate tells you to look closer. It doesn't prove the task is hard. Here is how we sort hard tasks from broken ones, and what quality should mean for RL environments.
 category: Perspective
-date: 2026-12-04
+date: 2026-11-15
 image: /writing/zero-out-of-eight.svg
 imageAlt: Abstract row of open marks, one of them filled
 ---

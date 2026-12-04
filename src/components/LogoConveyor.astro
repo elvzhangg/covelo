@@ -2,7 +2,7 @@
 import { site } from "../content/site";
 
 const logos = site.conveyor.logos;
-const copies = 8;
+const copies = 6;
 const repeated = Array.from({ length: copies }, () => logos).flat();
 ---
 
@@ -60,7 +60,7 @@ const repeated = Array.from({ length: copies }, () => logos).flat();
 	.conveyor-track {
 		display: flex;
 		width: max-content;
-		animation: conveyor 48s linear infinite;
+		animation: conveyor 140s linear infinite;
 	}
 
 	.conveyor:hover .conveyor-track,
@@ -71,9 +71,9 @@ const repeated = Array.from({ length: copies }, () => logos).flat();
 	ul {
 		display: flex;
 		align-items: center;
-		gap: 1.6rem;
+		gap: 5rem;
 		margin: 0;
-		padding: 0.2rem 1.125rem 0.3rem 0;
+		padding: 0.2rem 2.5rem 0.3rem 0;
 		list-style: none;
 	}
 
@@ -85,7 +85,7 @@ const repeated = Array.from({ length: copies }, () => logos).flat();
 		text-decoration: none;
 	}
 
-		img {
+	img {
 		height: calc(22px * var(--scale, 1));
 		width: auto;
 		max-width: none;
@@ -107,7 +107,8 @@ const repeated = Array.from({ length: copies }, () => logos).flat();
 
 	@media (max-width: 640px) {
 		ul {
-			gap: 1.25rem;
+			gap: 3rem;
+			padding-right: 1.5rem;
 		}
 	}
 
