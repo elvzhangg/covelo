@@ -38,13 +38,13 @@ const repeated = Array.from({ length: copies }, () => logos).flat();
 
 <style>
 	.conveyor {
-		padding: 0.45rem 0 0.35rem;
+		padding: 1.15rem 0 1rem;
 		border-top: 1px solid var(--line);
 	}
 
 	.conveyor-label {
 		width: min(1120px, calc(100% - 2.5rem));
-		margin: 0 auto 0.3rem;
+		margin: 0 auto 0.85rem;
 		color: var(--muted);
 		font-size: 0.68rem;
 		font-weight: 500;
@@ -73,7 +73,7 @@ const repeated = Array.from({ length: copies }, () => logos).flat();
 		align-items: center;
 		gap: 5rem;
 		margin: 0;
-		padding: 0.2rem 2.5rem 0.3rem 0;
+		padding: 0.35rem 2.5rem 0.45rem 0;
 		list-style: none;
 	}
 
@@ -81,12 +81,12 @@ const repeated = Array.from({ length: copies }, () => logos).flat();
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		height: 32px;
+		height: 44px;
 		text-decoration: none;
 	}
 
 	img {
-		height: calc(22px * var(--scale, 1));
+		height: calc(26px * var(--scale, 1));
 		width: auto;
 		max-width: none;
 		object-fit: contain;
@@ -106,9 +106,25 @@ const repeated = Array.from({ length: copies }, () => logos).flat();
 	}
 
 	@media (max-width: 640px) {
+		.conveyor {
+			padding: 0.9rem 0 0.75rem;
+		}
+
+		.conveyor-label {
+			margin-bottom: 0.65rem;
+		}
+
 		ul {
 			gap: 3rem;
 			padding-right: 1.5rem;
+		}
+
+		a {
+			height: 38px;
+		}
+
+		img {
+			height: calc(23px * var(--scale, 1));
 		}
 	}
 
