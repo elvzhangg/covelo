@@ -54,6 +54,7 @@ test("home hero spans both lines and the tabs are top-level links", () => {
 	assert.match(html, /simplify\.jobs/);
 	assert.match(html, /alt="Symbal"/);
 	assert.match(html, /alt="Midjourney"/);
+	assert.match(html, /alt="UniPat AI"/);
 	assert.match(html, /Zero Out of Eight Is Not a Hard Task/);
 	assert.match(html, /Hard Is Not the Same as Relevant/);
 	assert.match(html, /mailto:contact@covelointelligence\.com/);

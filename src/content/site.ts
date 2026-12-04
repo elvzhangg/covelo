@@ -45,6 +45,12 @@ export const site = {
 				href: "https://www.midjourney.com/",
 				scale: 1.06,
 			},
+			{
+				name: "UniPat AI",
+				src: "/logos/unipat-ai.svg",
+				href: "https://www.unipat.ai/",
+				scale: 1.38,
+			},
 		],
 	},
 	hero: {
