@@ -1,17 +1,17 @@
 {
-  "name": "Covelo Intelligence",
-  "short_name": "Covelo",
-  "description": "Covelo Advisors Limited advises on AI data quality, data standards, and model evaluation.",
-  "start_url": "/",
-  "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#ffffff",
-  "icons": [
-    {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
-  ]
+	"name": "Covelo Intelligence",
+	"short_name": "Covelo",
+	"description": "Covelo Advisors Limited advises on AI data quality, data standards, and model evaluation.",
+	"start_url": "/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#ffffff",
+	"icons": [
+		{
+			"src": "/favicon.svg",
+			"sizes": "any",
+			"type": "image/svg+xml",
+			"purpose": "any"
+		}
+	]
 }

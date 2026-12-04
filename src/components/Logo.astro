@@ -8,14 +8,12 @@ const { wordmark = true } = Astro.props;
 
 <span class="logo">
 	<img src="/brand/mark.svg" width="28" height="28" alt="" />
-	{
-		wordmark && (
-			<span class="logo-type">
-				<span class="logo-name">Covelo</span>
-				<span class="logo-rest">Intelligence</span>
-			</span>
-		)
-	}
+	{wordmark && (
+		<span class="logo-type">
+			<span class="logo-name">Covelo</span>
+			<span class="logo-rest">Intelligence</span>
+		</span>
+	)}
 </span>
 
 <style>

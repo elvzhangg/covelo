@@ -2,6 +2,8 @@
  * Speak case study. No metrics, quotes, named people, or other customers.
  * Covelo worked alongside Speak's team. The product engineering stayed with Speak.
  */
+import speakStudy from "../../assets/cases/speak-study.svg";
+
 export const speakCase = {
 	id: "selected",
 	label: "Selected work",
@@ -11,7 +13,7 @@ export const speakCase = {
 		"Covelo worked alongside Speak's team on model evaluation and alignment for Chinese learners, and on how that evidence informed a China go-to-market.",
 	href: "/work/speak",
 	link: "Read the note",
-	image: "/cases/speak-study.svg",
+	image: speakStudy,
 	imageAlt: "Abstract study: a spoken waveform beside the character for speech",
 	logo: "/logos/speak.svg",
 	logoAlt: "Speak",

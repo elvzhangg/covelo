@@ -3,7 +3,7 @@ title: Hard Is Not the Same as Relevant
 description: Difficulty is easy to manufacture. Relevance is what makes training and evaluation data worth paying for.
 category: Research note
 date: 2026-10-30
-image: /writing/hard-is-not-relevant.svg
+image: ../../assets/writing/hard-is-not-relevant.svg
 imageAlt: Abstract paths, one closed and one opening outward
 ---
 

@@ -14,7 +14,9 @@
 	--accent: #123c38;
 	--paper: #f3f0ea;
 	--sans: "Inter Variable", Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
-	--serif: "Newsreader Variable", Newsreader, "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+	--serif:
+		"Newsreader Variable", Newsreader, "Iowan Old Style", Palatino, "Palatino Linotype", Georgia,
+		serif;
 	--mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 	--header: 6.35rem;
 	--measure: 38rem;

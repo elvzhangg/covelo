@@ -11,26 +11,22 @@ const repeated = Array.from({ length: copies }, () => logos).flat();
 	<div class="conveyor-viewport">
 		<div class="conveyor-track">
 			<ul>
-				{
-					repeated.map((logo) => (
-						<li>
-							<a href={logo.href} target="_blank" rel="noreferrer noopener">
-								<img src={logo.src} alt={logo.name} style={`--scale:${logo.scale}`} />
-							</a>
-						</li>
-					))
-				}
+				{repeated.map((logo) => (
+					<li>
+						<a href={logo.href} target="_blank" rel="noreferrer noopener">
+							<img src={logo.src} alt={logo.name} style={`--scale:${logo.scale}`} />
+						</a>
+					</li>
+				))}
 			</ul>
 			<ul aria-hidden="true">
-				{
-					repeated.map((logo) => (
-						<li>
-							<a href={logo.href} tabindex="-1" target="_blank" rel="noreferrer noopener">
-								<img src={logo.src} alt="" style={`--scale:${logo.scale}`} />
-							</a>
-						</li>
-					))
-				}
+				{repeated.map((logo) => (
+					<li>
+						<a href={logo.href} tabindex="-1" target="_blank" rel="noreferrer noopener">
+							<img src={logo.src} alt="" style={`--scale:${logo.scale}`} />
+						</a>
+					</li>
+				))}
 			</ul>
 		</div>
 	</div>

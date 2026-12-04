@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import Arrow from "./Arrow.astro";
 import { speakCase } from "../content/cases/speak";
 ---
@@ -6,8 +7,8 @@ import { speakCase } from "../content/cases/speak";
 <section class="section" id={speakCase.id} aria-labelledby="selected-title">
 	<div class="frame">
 		<p class="section-label">{speakCase.label}</p>
-		<a class="case-card" href={speakCase.href}>
-			<img class="case-art" src={speakCase.image} alt={speakCase.imageAlt} />
+		<a class="case-card" data-reveal href={speakCase.href}>
+			<Image class="case-art" src={speakCase.image} alt={speakCase.imageAlt} />
 			<span class="case-body">
 				<span class="kicker">{speakCase.kicker}</span>
 				<h2 id="selected-title">{speakCase.title}</h2>

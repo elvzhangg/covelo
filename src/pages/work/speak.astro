@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import { speakCase } from "../../content/cases/speak";
 import Base from "../../layouts/Base.astro";
 ---
@@ -6,38 +7,40 @@ import Base from "../../layouts/Base.astro";
 <Base title={speakCase.pageTitle} description={speakCase.description}>
 	<article class="hero" aria-labelledby="speak-title">
 		<div class="frame">
-			<p class="eyebrow"><a href={speakCase.eyebrowHref}>{speakCase.eyebrow}</a></p>
+			<p class="eyebrow">
+				<a href={speakCase.eyebrowHref}>{speakCase.eyebrow}</a>
+			</p>
 			<div class="speak-hero">
-				<img src={speakCase.image} alt={speakCase.imageAlt} />
+				<Image src={speakCase.image} alt={speakCase.imageAlt} />
 				<div>
 					<h1 id="speak-title">{speakCase.title}</h1>
 					<img class="speak-logo" src={speakCase.logo} alt={speakCase.logoAlt} />
 				</div>
 			</div>
-			{
-				speakCase.sections.map((section) => (
-					<section class="speak-section">
-						<h2>{section.heading}</h2>
-						<div class="prose">
-							{section.paragraphs.map((paragraph) => (
-								<p>{paragraph}</p>
-							))}
-						</div>
-						{section.subsections?.map((part) => (
-							<div class="speak-part">
-								<h3>{part.heading}</h3>
-								<div class="prose">
-									{part.paragraphs.map((paragraph) => (
-										<p>{paragraph}</p>
-									))}
-								</div>
-							</div>
+			{speakCase.sections.map((section) => (
+				<section class="speak-section">
+					<h2>{section.heading}</h2>
+					<div class="prose">
+						{section.paragraphs.map((paragraph) => (
+							<p>{paragraph}</p>
 						))}
-					</section>
-				))
-			}
+					</div>
+					{section.subsections?.map((part) => (
+						<div class="speak-part">
+							<h3>{part.heading}</h3>
+							<div class="prose">
+								{part.paragraphs.map((paragraph) => (
+									<p>{paragraph}</p>
+								))}
+							</div>
+						</div>
+					))}
+				</section>
+			))}
 			<p class="case-link">
-				<a class="quiet" href="/">{speakCase.back}</a>
+				<a class="quiet" href="/">
+					{speakCase.back}
+				</a>
 			</p>
 		</div>
 	</article>

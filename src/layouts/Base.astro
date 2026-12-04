@@ -1,4 +1,5 @@
 ---
+import "../styles/tailwind.css";
 import "../styles/global.css";
 import BaseHead from "../components/BaseHead.astro";
 import Header from "../components/Header.astro";
@@ -18,11 +19,16 @@ const { title, description } = Astro.props;
 		<BaseHead title={title} description={description} />
 	</head>
 	<body>
-		<a class="skip" href="#content">Skip to content</a>
+		<a class="skip" href="#content">
+			Skip to content
+		</a>
 		<Header />
 		<main id="content">
 			<slot />
 		</main>
 		<Footer />
+		<script>
+			import "../scripts/reveal";
+		</script>
 	</body>
 </html>

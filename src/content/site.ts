@@ -146,7 +146,8 @@ export const site = {
 			"Write the method before you use the score.",
 			"Judge the model on the work, not on a stage set of the work.",
 		],
-		close: "Provenance on the data. A written method on the test. The task taken from the work itself.",
+		close:
+			"Provenance on the data. A written method on the test. The task taken from the work itself.",
 	},
 	contact: {
 		id: "contact",

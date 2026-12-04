@@ -21,7 +21,9 @@ import Base from "../layouts/Base.astro";
 					{site.cta.label}
 					<Arrow />
 				</a>
-				<a class="quiet" href={mailto}>{site.email}</a>
+				<a class="quiet" href={mailto}>
+					{site.email}
+				</a>
 			</div>
 		</div>
 	</section>
@@ -35,10 +37,14 @@ import Base from "../layouts/Base.astro";
 			<p class="section-label">{site.approach.label}</p>
 			<h2 id="approach-title">{site.approach.title}</h2>
 			<div class="prose">
-				{site.approach.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+				{site.approach.paragraphs.map((paragraph) => (
+					<p>{paragraph}</p>
+				))}
 			</div>
 			<ul class="lines">
-				{site.approach.lines.map((line) => <li>{line}</li>)}
+				{site.approach.lines.map((line) => (
+					<li>{line}</li>
+				))}
 			</ul>
 			<p class="close">{site.approach.close}</p>
 		</div>

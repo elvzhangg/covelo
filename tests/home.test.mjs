@@ -4,7 +4,10 @@ import test from "node:test";
 
 const html = readFileSync(new URL("../dist/index.html", import.meta.url), "utf8");
 const data = readFileSync(new URL("../dist/data-evaluation/index.html", import.meta.url), "utf8");
-const applied = readFileSync(new URL("../dist/applied-research/index.html", import.meta.url), "utf8");
+const applied = readFileSync(
+	new URL("../dist/applied-research/index.html", import.meta.url),
+	"utf8",
+);
 const speak = readFileSync(new URL("../dist/work/speak/index.html", import.meta.url), "utf8");
 const cname = readFileSync(new URL("../dist/CNAME", import.meta.url), "utf8").trim();
 const source = readFileSync(new URL("../src/content/site.ts", import.meta.url), "utf8");
@@ -25,8 +28,8 @@ const banned = [
 	/trusted by/i,
 	/our clients/i,
 	/customers include/i,
-		/leaderboard/i,
-		/team of/i,
+	/leaderboard/i,
+	/team of/i,
 	/years of experience/i,
 ];
 
@@ -75,7 +78,7 @@ test("Speak note stays concrete and tied to applied research", () => {
 	assert.match(speak, /alignment targets/);
 	assert.match(speak, /shared standard/);
 	assert.match(speak, /src="\/logos\/speak.svg"/);
-	assert.match(speak, /src="\/cases\/speak-study.svg"/);
+	assert.match(speak, /src="\/_astro\/speak-study\.[^"]+\.svg"/);
 	assert.match(speak, /href="\/applied-research"/);
 	assert.doesNotMatch(speak, /speak\.com\/.+\.(png|jpg|webp)/i);
 	for (const pattern of banned) {
@@ -93,6 +96,31 @@ test("copy stays off the retired lines", () => {
 });
 
 test("canonical and title", () => {
-	assert.match(html, /<title>Covelo Intelligence — Evaluating and Aligning AI for Real-World Use<\/title>/);
+	assert.match(
+		html,
+		/<title>Covelo Intelligence — Evaluating and Aligning AI for Real-World Use<\/title>/,
+	);
 	assert.match(html, /rel="canonical" href="https:\/\/covelointelligence\.com\/"/);
+});
+
+test("every page has its own open graph image", () => {
+	const pages = {
+		"index.html": "home",
+		"data-evaluation/index.html": "data-evaluation",
+		"applied-research/index.html": "applied-research",
+		"work/speak/index.html": "work-speak",
+		"writing/index.html": "writing",
+		"writing/zero-out-of-eight/index.html": "writing-zero-out-of-eight",
+		"writing/hard-is-not-relevant/index.html": "writing-hard-is-not-relevant",
+	};
+	for (const [file, slug] of Object.entries(pages)) {
+		const page = readFileSync(new URL(`../dist/${file}`, import.meta.url), "utf8");
+		const url = `https://covelointelligence.com/og/${slug}.png`;
+		assert.ok(page.includes(`property="og:image" content="${url}"`), file);
+		assert.ok(page.includes(`name="twitter:image" content="${url}"`), file);
+		const png = readFileSync(new URL(`../dist/og/${slug}.png`, import.meta.url));
+		assert.equal(png.subarray(1, 4).toString(), "PNG");
+		assert.equal(png.readUInt32BE(16), 1200);
+		assert.equal(png.readUInt32BE(20), 630);
+	}
 });

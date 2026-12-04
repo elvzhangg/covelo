@@ -6,7 +6,7 @@ It is a static Astro site, deployed to GitHub Pages on every push to `main`.
 
 ## Edit the copy
 
-All public sentences live in [`src/content/site.ts`](src/content/site.ts). Change the hero, the services, the point of view, and the contact lines there. The pages only render that file.
+All public sentences live in [`src/content/`](src/content): the hero, practices, point of view, and contact lines in [`site.ts`](src/content/site.ts), the Speak note in [`cases/speak.ts`](src/content/cases/speak.ts), and posts as Markdown or MDX in [`writing/`](src/content/writing). The pages only render those files.
 
 What is intentionally unspecified, and should stay that way until it is real:
 
@@ -29,21 +29,30 @@ The header uses the mark with the wordmark set in the site font. Construction no
 
 - Astro, static output, TypeScript
 - Self-hosted fonts via Fontsource (Newsreader, Inter, IBM Plex Mono)
-- Sitemap via `@astrojs/sitemap`
+- Tailwind CSS v4 via `@tailwindcss/vite`, adopted gradually: no Preflight, utilities in a cascade layer under the existing CSS ([`src/styles/tailwind.css`](src/styles/tailwind.css))
+- [Motion](https://motion.dev) for a small scroll reveal ([`src/scripts/reveal.ts`](src/scripts/reveal.ts)), off under `prefers-reduced-motion`
+- `@astrojs/mdx` for posts, `astro:assets` with sharp for case and post artwork in `src/assets/`
+- `@astrojs/sitemap`, plus title, description, canonical, Open Graph and Twitter tags on every page, and a per-page 1200×630 OG image generated at build time ([`src/pages/og/[slug].png.ts`](src/pages/og/[slug].png.ts))
+- Icons from `@lucide/astro`
+- Prettier (`prettier-plugin-astro`, `prettier-plugin-tailwindcss`) and ESLint (`eslint-plugin-astro`, `typescript-eslint`)
 - `site` is `https://covelointelligence.com` (no path prefix, because of the custom domain)
 
 ## Commands
 
 ```sh
 npm ci
-npm run dev
-npm run check
+npm run dev           # local server
+npm run format        # Prettier, write
+npm run format:check  # Prettier, check only
+npm run lint          # ESLint (lint:fix to autofix)
+npm run check         # astro check + lint + format:check
 npm run build
-npm run test
-npm run validate
+npm run test          # tests over dist/
+npm run validate      # check + build + test
+npm run screenshots   # Playwright, desktop and mobile, key pages -> screenshots/
 ```
 
-`npm run validate` runs diagnostics, the production build, and the homepage tests. Run it before a pull request. `npm run test` reads `dist/`, so build first if you run it on its own.
+`npm run validate` is the gate. Run it before pushing. `npm run test` and `npm run screenshots` read `dist/`, so build first if you run them on their own. The screenshot script serves `dist/` itself (or uses `BASE_URL`) and needs Playwright's Chromium (`npx playwright install chromium`) or `CHROME_PATH` set to an installed Chrome.
 
 ## Deploy
 
@@ -59,4 +68,4 @@ A repository admin still has to do three things GitHub will not infer from the w
 
 The repository has to be public, or on a plan that includes GitHub Pages for private repositories. This repository is public, so the free Pages offering applies.
 
-Later changes should land through a branch and a pull request. The first version of the site was committed on `main` so the repository had a site to publish.
+Changes currently go straight to `main`, which deploys on push.

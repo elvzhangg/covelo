@@ -12,15 +12,15 @@ const path = currentPath(Astro.url.pathname);
 			<Logo />
 		</a>
 		<nav class="desktop-tabs" aria-label="Lines of work">
-			{
-				site.areas.map((area) => (
-					<a class="nav-link" href={area.href} aria-current={path === area.href ? "page" : undefined}>
-						{area.nav}
-					</a>
-				))
-			}
+			{site.areas.map((area) => (
+				<a class="nav-link" href={area.href} aria-current={path === area.href ? "page" : undefined}>
+					{area.nav}
+				</a>
+			))}
 		</nav>
-		<a class="header-cta" href={mailto}>{site.cta.label}</a>
+		<a class="header-cta" href={mailto}>
+			{site.cta.label}
+		</a>
 	</div>
 	<div class="mobile-tabs">
 		<PracticeTabs />

@@ -1,31 +1,30 @@
 ---
+import { Image } from "astro:assets";
 import { publishedWriting } from "../lib/writing";
 
 const posts = await publishedWriting();
 ---
 
-{
-	posts.length > 0 && (
-		<section class="section" id="writing" aria-labelledby="writing-title">
-			<div class="frame">
-				<p class="section-label">Writing</p>
-				<h2 id="writing-title">Notes on the work</h2>
-				<ul class="writing-grid">
-					{posts.map((post) => (
-						<li>
-							<a class="writing-card" href={`/writing/${post.id}/`}>
-								<img src={post.data.image} alt={post.data.imageAlt} />
-								<p class="writing-category">{post.data.category}</p>
-								<h3>{post.data.title}</h3>
-								<p>{post.data.description}</p>
-							</a>
-						</li>
-					))}
-				</ul>
-			</div>
-		</section>
-	)
-}
+{posts.length > 0 && (
+	<section class="section" id="writing" aria-labelledby="writing-title">
+		<div class="frame">
+			<p class="section-label">Writing</p>
+			<h2 id="writing-title">Notes on the work</h2>
+			<ul class="writing-grid">
+				{posts.map((post) => (
+					<li data-reveal>
+						<a class="writing-card" href={`/writing/${post.id}/`}>
+							<Image src={post.data.image} alt={post.data.imageAlt} />
+							<p class="writing-category">{post.data.category}</p>
+							<h3>{post.data.title}</h3>
+							<p>{post.data.description}</p>
+						</a>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+)}
 
 <style>
 	.writing-grid {

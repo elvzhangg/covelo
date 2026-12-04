@@ -1,0 +1,7 @@
+dist/
+.astro/
+node_modules/
+screenshots/
+package-lock.json
+public/**/*.svg
+src/content/writing/

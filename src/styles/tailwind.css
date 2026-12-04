@@ -1,0 +1,27 @@
+/*
+ * Tailwind v4 is adopted gradually. Preflight is left out so it cannot reset the
+ * hand-written styles in global.css, and utilities sit in a cascade layer, so any
+ * unlayered rule in global.css or a component <style> still wins over a utility.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@source "../";
+
+@theme {
+	--color-bg: #ffffff;
+	--color-bg-wash: #f5f4f1;
+	--color-ink: #191917;
+	--color-ink-soft: #3e3b37;
+	--color-muted: #6b665f;
+	--color-accent: #123c38;
+	--color-paper: #f3f0ea;
+	--color-line: rgba(62, 59, 56, 0.14);
+	--color-line-strong: rgba(62, 59, 56, 0.32);
+	--font-sans: "Inter Variable", Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
+	--font-serif:
+		"Newsreader Variable", Newsreader, "Iowan Old Style", Palatino, "Palatino Linotype", Georgia,
+		serif;
+	--font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}

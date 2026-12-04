@@ -9,15 +9,16 @@ const { prominent = false } = Astro.props;
 const path = currentPath(Astro.url.pathname);
 ---
 
-<nav class:list={["practice-tabs", prominent && "practice-tabs--prominent"]} aria-label="Lines of work">
-	{
-		site.areas.map((area) => (
-			<a href={area.href} aria-current={path === area.href ? "page" : undefined}>
-				<span class="tab-name">{area.nav}</span>
-				{prominent && <span class="tab-blurb">{area.blurb}</span>}
-			</a>
-		))
-	}
+<nav
+	class:list={["practice-tabs", prominent && "practice-tabs--prominent"]}
+	aria-label="Lines of work"
+>
+	{site.areas.map((area) => (
+		<a href={area.href} aria-current={path === area.href ? "page" : undefined}>
+			<span class="tab-name">{area.nav}</span>
+			{prominent && <span class="tab-blurb">{area.blurb}</span>}
+		</a>
+	))}
 </nav>
 
 <style>
@@ -62,11 +63,15 @@ const path = currentPath(Astro.url.pathname);
 	}
 
 	a[aria-current="page"] + a {
-		box-shadow: inset 1px 0 0 var(--line), inset 0 -2px 0 transparent;
+		box-shadow:
+			inset 1px 0 0 var(--line),
+			inset 0 -2px 0 transparent;
 	}
 
 	a + a[aria-current="page"] {
-		box-shadow: inset 1px 0 0 var(--line), inset 0 -2px 0 var(--ink);
+		box-shadow:
+			inset 1px 0 0 var(--line),
+			inset 0 -2px 0 var(--ink);
 	}
 
 	.tab-blurb {

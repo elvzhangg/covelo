@@ -12,27 +12,27 @@ Do not add pricing tables, signup forms, dashboards, or dataset browsers. Do not
 
 ## Color
 
-| Role | Value | Use |
-| --- | --- | --- |
-| Background | `#ffffff` | Page |
-| Wash | `#f5f4f1` | Contact band |
-| Paper | `#f3f0ea` | Logo tile |
-| Ink | `#191917` | Text, primary button |
-| Soft ink | `#3e3b37` | Secondary paragraphs |
-| Muted | `#6b665f` | Indexes, footer, secondary word |
-| Line | `rgba(62, 59, 56, 0.14)` | Hairlines, header rule |
-| Strong line | `rgba(62, 59, 56, 0.32)` | Section breaks |
-| Accent | `#123c38` | Links, logo symbol, button hover |
+| Role        | Value                    | Use                              |
+| ----------- | ------------------------ | -------------------------------- |
+| Background  | `#ffffff`                | Page                             |
+| Wash        | `#f5f4f1`                | Contact band                     |
+| Paper       | `#f3f0ea`                | Logo tile                        |
+| Ink         | `#191917`                | Text, primary button             |
+| Soft ink    | `#3e3b37`                | Secondary paragraphs             |
+| Muted       | `#6b665f`                | Indexes, footer, secondary word  |
+| Line        | `rgba(62, 59, 56, 0.14)` | Hairlines, header rule           |
+| Strong line | `rgba(62, 59, 56, 0.32)` | Section breaks                   |
+| Accent      | `#123c38`                | Links, logo symbol, button hover |
 
 Accent on white is the link color. Ink on white is body text. Both need to stay at or above a 4.5:1 contrast ratio. Do not lighten the muted color for text smaller than 16px without checking.
 
 ## Type
 
-| Role | Family | Notes |
-| --- | --- | --- |
-| Display and manifesto | Newsreader | Self-hosted, variable. Headlines around weight 460, tight tracking, line-height near 1.05 |
-| UI, navigation, service body | Inter | Self-hosted, variable. Navigation is 12px with open tracking |
-| Indexes | IBM Plex Mono | 01, 02, 03 only |
+| Role                         | Family        | Notes                                                                                     |
+| ---------------------------- | ------------- | ----------------------------------------------------------------------------------------- |
+| Display and manifesto        | Newsreader    | Self-hosted, variable. Headlines around weight 460, tight tracking, line-height near 1.05 |
+| UI, navigation, service body | Inter         | Self-hosted, variable. Navigation is 12px with open tracking                              |
+| Indexes                      | IBM Plex Mono | 01, 02, 03 only                                                                           |
 
 Do not load fonts from a third-party CDN. Do not add a second display face.
 
