@@ -1,0 +1,59 @@
+---
+import { mailto, site } from "../content/site";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+	<div class="footer-inner">
+		<p>{site.legalName} · {site.location}</p>
+		<p>© {year} {site.legalName}</p>
+		<a href={mailto}>{site.email}</a>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		border-top: 1px solid var(--line-strong);
+		background: #fff;
+	}
+
+	.footer-inner {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 0.65rem 1.5rem;
+		width: min(1120px, calc(100% - 2.5rem));
+		margin: 0 auto;
+		padding: 1.35rem 0 1.6rem;
+		color: var(--muted);
+		font-family: var(--mono);
+		font-size: 0.68rem;
+		letter-spacing: 0.04em;
+	}
+
+	p {
+		margin: 0;
+	}
+
+	a {
+		color: var(--accent);
+		font-family: var(--sans);
+		font-size: 0.8125rem;
+		font-weight: 520;
+		letter-spacing: 0;
+		text-decoration: none;
+	}
+
+	a:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+
+	@media (min-width: 960px) {
+		.footer-inner {
+			width: min(1120px, calc(100% - 4rem));
+			padding-inline: clamp(1.75rem, 3vw, 3rem);
+		}
+	}
+</style>

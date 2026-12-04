@@ -1,0 +1,17 @@
+---
+import { site } from "../content/site";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title={`${site.notFound.title} — ${site.name}`} description={site.notFound.text}>
+	<section class="hero">
+		<div class="frame">
+			<p class="eyebrow">{site.legalName}</p>
+			<h1>{site.notFound.title}</h1>
+			<p class="lede">{site.notFound.text}</p>
+			<div class="hero-actions">
+				<a class="button" href="/">{site.notFound.home}</a>
+			</div>
+		</div>
+	</section>
+</Base>
