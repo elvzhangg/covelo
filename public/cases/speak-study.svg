@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" role="img" aria-label="Abstract waveform and the character for speech">
+  <rect width="800" height="640" fill="#f3f0ea"/>
+  <text x="72" y="250" fill="#123c38" font-family="Songti SC, Noto Serif SC, STSong, serif" font-size="168">说</text>
+  <path d="M48 430 C90 430 110 360 150 360 C190 360 210 500 250 500 C290 500 310 390 350 390 C390 390 410 470 450 470 C490 470 510 340 550 340 C590 340 610 450 650 450 C690 450 710 400 752 400" fill="none" stroke="#191917" stroke-width="3"/>
+  <path d="M48 470 C100 470 120 440 170 440 C220 440 240 510 300 510 C360 510 380 420 440 420 C500 420 520 490 580 490 C640 490 660 450 752 450" fill="none" stroke="#123c38" stroke-width="1.5" opacity="0.7"/>
+  <path d="M72 520 H220" stroke="#191917" stroke-width="1" opacity="0.35"/>
+  <path d="M72 544 H160" stroke="#191917" stroke-width="1" opacity="0.35"/>
+</svg>

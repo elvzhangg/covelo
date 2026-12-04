@@ -1,42 +1,120 @@
 ---
 import Arrow from "./Arrow.astro";
-import { site } from "../content/site";
+import { speakCase } from "../content/cases/speak";
 ---
 
-<section class="section" id={site.selected.id} aria-labelledby="selected-title">
+<section class="section" id={speakCase.id} aria-labelledby="selected-title">
 	<div class="frame">
-		<p class="section-label">{site.selected.label}</p>
-		<p class="kicker">
-			<a href="/applied-research">{site.selected.kicker}</a>
-		</p>
-		<h2 id="selected-title">{site.selected.title}</h2>
-		<p class="intro">{site.selected.text}</p>
-		<p class="case-link">
-			<a class="quiet" href={site.selected.href}>
-				{site.selected.link}
-				<Arrow />
-			</a>
-		</p>
+		<p class="section-label">{speakCase.label}</p>
+		<a class="case-card" href={speakCase.href}>
+			<img class="case-art" src={speakCase.image} alt={speakCase.imageAlt} />
+			<span class="case-body">
+				<span class="kicker">{speakCase.kicker}</span>
+				<h2 id="selected-title">{speakCase.title}</h2>
+				<span class="case-summary">{speakCase.summary}</span>
+				<span class="case-foot">
+					<img class="case-logo" src={speakCase.logo} alt={speakCase.logoAlt} />
+					<span class="quiet">
+						{speakCase.link}
+						<Arrow />
+					</span>
+				</span>
+			</span>
+		</a>
 	</div>
 </section>
 
 <style>
+	.case-card {
+		display: grid;
+		grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+		gap: 0;
+		margin-top: 1.35rem;
+		border: 1px solid var(--line-strong);
+		color: inherit;
+		text-decoration: none;
+		background: #fff;
+		cursor: pointer;
+	}
+
+	.case-card:hover {
+		border-color: var(--ink);
+	}
+
+	.case-art {
+		width: 100%;
+		height: 100%;
+		min-height: 16rem;
+		object-fit: cover;
+		background: var(--paper);
+	}
+
+	.case-body {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.7rem;
+		padding: 1.25rem 1.35rem 1.15rem;
+	}
+
 	.kicker {
-		margin: 0.85rem 0 0;
-		font-family: var(--sans);
-		font-size: 0.75rem;
-		font-weight: 520;
-		letter-spacing: 0.08em;
+		color: var(--accent);
+		font-size: 0.68rem;
+		font-weight: 560;
+		letter-spacing: 0.12em;
 		text-transform: uppercase;
 	}
 
-	.kicker a {
-		color: var(--accent);
-		text-decoration: none;
+	h2 {
+		margin: 0;
+		max-width: 16em;
 	}
 
-	.kicker a:hover {
-		text-decoration: underline;
-		text-underline-offset: 0.2em;
+	.case-summary {
+		color: var(--ink-soft);
+		font-size: 0.98rem;
+		line-height: 1.55;
+	}
+
+	.case-foot {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		width: 100%;
+		margin-top: auto;
+		padding-top: 0.85rem;
+	}
+
+	.case-logo {
+		height: 22px;
+		width: auto;
+		filter: grayscale(1);
+		opacity: 0.8;
+	}
+
+	.quiet {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		color: var(--accent);
+		font-size: 0.875rem;
+		font-weight: 560;
+	}
+
+	.quiet :global(svg) {
+		width: 0.85rem;
+		height: 0.85rem;
+	}
+
+	@media (max-width: 720px) {
+		.case-card {
+			grid-template-columns: 1fr;
+		}
+
+		.case-art {
+			min-height: 12rem;
+			max-height: 14rem;
+		}
 	}
 </style>

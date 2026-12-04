@@ -1,0 +1,96 @@
+---
+import { publishedWriting } from "../lib/writing";
+
+const posts = await publishedWriting();
+---
+
+{
+	posts.length > 0 && (
+		<section class="section" id="writing" aria-labelledby="writing-title">
+			<div class="frame">
+				<p class="section-label">Writing</p>
+				<h2 id="writing-title">Notes on the work</h2>
+				<ul class="writing-grid">
+					{posts.map((post) => (
+						<li>
+							<a class="writing-card" href={`/writing/${post.id}/`}>
+								<img src={post.data.image} alt={post.data.imageAlt} />
+								<p class="writing-category">{post.data.category}</p>
+								<h3>{post.data.title}</h3>
+								<p>{post.data.description}</p>
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+	)
+}
+
+<style>
+	.writing-grid {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.25rem;
+		margin: 1.75rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.writing-card {
+		display: flex;
+		flex-direction: column;
+		min-height: 100%;
+		color: inherit;
+		text-decoration: none;
+		border: 1px solid var(--line-strong);
+		background: #fff;
+		cursor: pointer;
+	}
+
+	.writing-card:hover {
+		border-color: var(--ink);
+	}
+
+	img {
+		width: 100%;
+		height: 16rem;
+		object-fit: cover;
+		background: var(--paper);
+	}
+
+	.writing-category {
+		margin: 1rem 1.1rem 0;
+		color: var(--muted);
+		font-size: 0.68rem;
+		font-weight: 560;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+
+	h3 {
+		margin: 0.55rem 1.1rem 0;
+		font-family: var(--serif);
+		font-size: clamp(1.35rem, 2vw, 1.7rem);
+		font-weight: 500;
+		letter-spacing: -0.03em;
+		line-height: 1.15;
+	}
+
+	.writing-card > p:last-child {
+		margin: 0.7rem 1.1rem 1.2rem;
+		color: var(--ink-soft);
+		font-size: 0.95rem;
+		line-height: 1.5;
+	}
+
+	@media (max-width: 720px) {
+		.writing-grid {
+			grid-template-columns: 1fr;
+		}
+
+		img {
+			height: 13rem;
+		}
+	}
+</style>

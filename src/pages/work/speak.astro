@@ -1,38 +1,49 @@
 ---
-import { site } from "../../content/site";
+import { speakCase } from "../../content/cases/speak";
 import Base from "../../layouts/Base.astro";
-
-const page = site.speak;
 ---
 
-<Base title={page.title} description={page.description}>
+<Base title={speakCase.pageTitle} description={speakCase.description}>
 	<article class="hero" aria-labelledby="speak-title">
 		<div class="frame">
-			<p class="eyebrow"><a href={page.eyebrowHref}>{page.eyebrow}</a></p>
-			<h1 id="speak-title">{page.name}</h1>
-			<div class="prose speak-copy">
-				{page.context.map((paragraph) => <p>{paragraph}</p>)}
+			<p class="eyebrow"><a href={speakCase.eyebrowHref}>{speakCase.eyebrow}</a></p>
+			<div class="speak-hero">
+				<img src={speakCase.image} alt={speakCase.imageAlt} />
+				<div>
+					<h1 id="speak-title">{speakCase.title}</h1>
+					<img class="speak-logo" src={speakCase.logo} alt={speakCase.logoAlt} />
+				</div>
 			</div>
-			<h2>{page.workTitle}</h2>
-			<div class="prose speak-copy">
-				{page.work.map((paragraph) => <p>{paragraph}</p>)}
-			</div>
+			{
+				speakCase.sections.map((section) => (
+					<section class="speak-section">
+						<h2>{section.heading}</h2>
+						<div class="prose">
+							{section.paragraphs.map((paragraph) => (
+								<p>{paragraph}</p>
+							))}
+						</div>
+						{section.subsections?.map((part) => (
+							<div class="speak-part">
+								<h3>{part.heading}</h3>
+								<div class="prose">
+									{part.paragraphs.map((paragraph) => (
+										<p>{paragraph}</p>
+									))}
+								</div>
+							</div>
+						))}
+					</section>
+				))
+			}
 			<p class="case-link">
-				<a class="quiet" href="/">{page.back}</a>
+				<a class="quiet" href="/">{speakCase.back}</a>
 			</p>
 		</div>
 	</article>
 </Base>
 
 <style>
-	.speak-copy {
-		margin-top: 1.35rem;
-	}
-
-	h2 {
-		margin-top: 2.5rem;
-	}
-
 	.eyebrow a {
 		color: inherit;
 		text-decoration: none;
@@ -41,5 +52,53 @@ const page = site.speak;
 	.eyebrow a:hover {
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
+	}
+
+	.speak-hero {
+		display: grid;
+		grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+		gap: 1.5rem;
+		align-items: end;
+		margin-top: 1.25rem;
+	}
+
+	.speak-hero img:first-child {
+		width: 100%;
+		height: 16rem;
+		object-fit: cover;
+		background: var(--paper);
+	}
+
+	.speak-logo {
+		height: 28px;
+		width: auto;
+		margin-top: 1.25rem;
+		filter: grayscale(1);
+	}
+
+	.speak-section {
+		margin-top: 2.4rem;
+	}
+
+	.speak-part {
+		margin-top: 1.5rem;
+	}
+
+	h3 {
+		margin: 0 0 0.55rem;
+		font-family: var(--serif);
+		font-size: 1.35rem;
+		font-weight: 500;
+		letter-spacing: -0.03em;
+	}
+
+	@media (max-width: 720px) {
+		.speak-hero {
+			grid-template-columns: 1fr;
+		}
+
+		.speak-hero img:first-child {
+			height: 12rem;
+		}
 	}
 </style>

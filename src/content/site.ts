@@ -18,6 +18,31 @@ export const site = {
 	cta: {
 		label: "Work with us",
 	},
+	conveyor: {
+		label: "Work alongside teams at",
+		logos: [
+			{
+				name: "Speak",
+				src: "/logos/speak.svg",
+				href: "https://www.speak.com/",
+			},
+			{
+				name: "Simplify AI",
+				src: "/logos/simplify-ai.svg",
+				href: "https://simplifyaio.com/",
+			},
+			{
+				name: "Symbal",
+				src: "/logos/symbal.svg",
+				href: "https://www.symbal.ai/",
+			},
+			{
+				name: "Midjourney",
+				src: "/logos/midjourney.svg",
+				href: "https://www.midjourney.com/",
+			},
+		],
+	},
 	hero: {
 		eyebrow: "Covelo Advisors Limited",
 		title: "The data, and the use.",

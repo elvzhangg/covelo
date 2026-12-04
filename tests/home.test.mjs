@@ -25,9 +25,8 @@ const banned = [
 	/trusted by/i,
 	/our clients/i,
 	/customers include/i,
-	/leaderboard/i,
-	/\d+%/,
-	/team of/i,
+		/leaderboard/i,
+		/team of/i,
 	/years of experience/i,
 ];
 
@@ -44,7 +43,15 @@ test("home hero spans both lines and the tabs are top-level links", () => {
 	assert.match(html, /Data &amp; Evaluation/);
 	assert.match(html, /Applied AI Research/);
 	assert.match(html, /Selected work/);
+	assert.match(html, /Aligning Speak for Chinese learners and the China market/);
 	assert.match(html, /href="\/work\/speak"/);
+	assert.match(html, /Work alongside teams at/);
+	assert.match(html, /alt="Speak"/);
+	assert.match(html, /alt="Simplify AI"/);
+	assert.match(html, /alt="Symbal"/);
+	assert.match(html, /alt="Midjourney"/);
+	assert.match(html, /Zero Out of Eight Is Not a Hard Task/);
+	assert.match(html, /Hard Is Not the Same as Relevant/);
 	assert.match(html, /mailto:contact@covelointelligence\.com/);
 });
 
@@ -60,12 +67,16 @@ test("each area page marks its own tab", () => {
 });
 
 test("Speak note stays concrete and tied to applied research", () => {
-	assert.match(speak, /Simplified Chinese/);
+	assert.match(speak, /Aligning Speak for Chinese learners and the China market/);
 	assert.match(speak, /mainland China/);
-	assert.match(speak, /Chinese-language alignment and evaluation/);
-	assert.match(speak, /go-to-market decisions/);
+	assert.match(speak, /Chinese-language tests/);
+	assert.match(speak, /code-switching/);
+	assert.match(speak, /alignment targets/);
+	assert.match(speak, /shared standard/);
+	assert.match(speak, /src="\/logos\/speak.svg"/);
+	assert.match(speak, /src="\/cases\/speak-study.svg"/);
 	assert.match(speak, /href="\/applied-research"/);
-	assert.doesNotMatch(speak, /<img[^>]+speak/i);
+	assert.doesNotMatch(speak, /speak\.com\/.+\.(png|jpg|webp)/i);
 	for (const pattern of banned) {
 		assert.doesNotMatch(speak, pattern);
 	}

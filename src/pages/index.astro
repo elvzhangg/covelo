@@ -1,8 +1,10 @@
 ---
 import Arrow from "../components/Arrow.astro";
 import ContactSection from "../components/ContactSection.astro";
+import LogoConveyor from "../components/LogoConveyor.astro";
 import PracticeTabs from "../components/PracticeTabs.astro";
 import SelectedWork from "../components/SelectedWork.astro";
+import WritingSection from "../components/WritingSection.astro";
 import { mailto, site } from "../content/site";
 import Base from "../layouts/Base.astro";
 ---
@@ -24,7 +26,9 @@ import Base from "../layouts/Base.astro";
 		</div>
 	</section>
 
+	<LogoConveyor />
 	<SelectedWork />
+	<WritingSection />
 
 	<section class="section" id={site.approach.id} aria-labelledby="approach-title">
 		<div class="frame">
