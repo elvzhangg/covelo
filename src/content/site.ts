@@ -2,21 +2,20 @@
  * All public copy lives in this file.
  * Edit the strings here. Do not hard-code sentences in components.
  *
- * This site describes a consultancy. Do not add product, platform, or
- * dataset-for-sale language. Do not add clients, metrics, or team members
- * unless they are real and have been explicitly approved.
+ * Covelo is an advisory practice. Say that in the supporting copy and the
+ * call to action. Do not put "consulting" in the headline, and do not add
+ * lines about what the firm does not sell. Do not add a location, a person's
+ * name, clients, metrics, or team members.
  */
 export const site = {
 	name: "Covelo Intelligence",
 	legalName: "Covelo Advisors Limited",
 	url: "https://covelointelligence.com",
 	domain: "covelointelligence.com",
-	email: "elvis@covelointelligence.com",
-	contactName: "Elvis Zhang",
-	location: "Hong Kong",
-	title: "Covelo Intelligence — Consulting on AI data and evaluation",
+	email: "contact@covelointelligence.com",
+	title: "Covelo Intelligence — Data standards and model evaluation",
 	description:
-		"Covelo Advisors Limited is a Hong Kong consultancy. We advise companies on AI data quality, data standards, and model evaluation.",
+		"Covelo Advisors Limited advises on the quality of data used for AI, the standards that data should meet, and the evaluation of models.",
 	nav: [
 		{ href: "#services", label: "Services" },
 		{ href: "#approach", label: "Approach" },
@@ -25,28 +24,28 @@ export const site = {
 		label: "Work with us",
 	},
 	hero: {
-		eyebrow: "Covelo Advisors Limited · Hong Kong",
-		title: "Consulting on AI data and evaluation.",
-		lede: "We help companies with AI data quality, data standards, and model evaluation. Covelo is an advisory firm. The engagement is the work. We do not sell a software platform or datasets.",
+		eyebrow: "Covelo Advisors Limited",
+		title: "A standard for the data. A real test for the model.",
+		lede: "We advise companies where those two meet: what their data is fit for, the standard it has to meet, and whether a model holds up against the work it is meant to do.",
 	},
 	services: {
 		id: "services",
 		label: "Services",
-		title: "Consulting engagements",
+		title: "What we advise on",
 		intro:
-			"Companies hire Covelo Advisors Limited for the advice. An engagement ends in a judgment, a written standard, or an evaluation design the company can use. We do not hand over software, and we do not supply a dataset.",
+			"The practice is advice. A company leaves with a judgment, a written standard, or an evaluation design it can use.",
 		items: [
 			{
 				title: "Data quality",
-				text: "A consulting engagement on the data a company uses, or plans to use, for AI. We look at what the records actually contain, where they are thin, stale, or distorted, and whether they are fit for the decision or the system the company has in mind.",
+				text: "We look at the data a company uses, or plans to use, for AI: what the records actually contain, where they are thin, stale, or distorted, and whether they are fit for the decision or the system the company has in mind.",
 			},
 			{
 				title: "Data standards",
-				text: "A consulting engagement to set down the standard that data has to meet. Scope, provenance, freshness, and the line between a source record and a claim drawn from it, written so the company can hold its own data, and its suppliers' data, to something explicit.",
+				text: "We set down the standard that data has to meet. Scope, provenance, freshness, and the line between a source record and a claim drawn from it, so the company can hold its own data, and its suppliers' data, to something explicit.",
 			},
 			{
 				title: "Model evaluation",
-				text: "A consulting engagement on how a model should be tested against the company's own work. We help define the task, the standard of correctness, how an answer is graded, and what a result is allowed to mean. The company keeps the design. We are not offering a benchmark as a product.",
+				text: "We design how a model should be tested against the company's own work: the task, the standard of correctness, how an answer is graded, and what a result is allowed to mean.",
 			},
 		],
 	},
@@ -63,13 +62,13 @@ export const site = {
 			"Write the method before you use the score.",
 			"Judge the model on the work, not on a stage set of the work.",
 		],
-		close: "That is the expertise behind the consultancy. It is how we advise.",
+		close: "That is the point of view behind the advice.",
 	},
 	contact: {
 		id: "contact",
 		label: "Work with us",
-		title: "Start a consulting conversation.",
-		text: "Covelo Advisors Limited is based in Hong Kong. Write to Elvis Zhang and say what you want advice on.",
+		title: "Write to us.",
+		text: "Tell us what you want advice on.",
 	},
 	notFound: {
 		title: "Page not found",

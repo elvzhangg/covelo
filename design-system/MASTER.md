@@ -6,9 +6,9 @@ When a page-level note exists under `design-system/pages/`, it overrides this fi
 
 ## Offer, stated in the interface
 
-The first screen has to read as a consultancy. The hero headline says consulting. The primary action is “Work with us” and it is a `mailto:` link. Services are engagements, not products. The point-of-view section is the expertise behind the advice.
+The hero is a positioning line about data and evaluation, not a label that says consulting. The advisory nature shows up in the lede, the services, and the “Work with us” mailto. Do not repeat “consulting engagement,” and do not add lines about what the firm does not sell.
 
-Do not add pricing tables, signup forms, dashboards, dataset browsers, or “request a demo” language.
+Do not add pricing tables, signup forms, dashboards, or dataset browsers. Do not put a city, a country, or a person’s name on the page. The contact address is `contact@covelointelligence.com`.
 
 ## Color
 

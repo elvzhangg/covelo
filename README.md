@@ -1,6 +1,6 @@
 # Covelo Intelligence
 
-Public website for [Covelo Advisors Limited](https://covelointelligence.com), a Hong Kong consultancy. The brand is Covelo Intelligence. The site explains the advisory practice: help for companies on AI data quality, data standards, and model evaluation.
+Public website for [Covelo Advisors Limited](https://covelointelligence.com). The brand is Covelo Intelligence. The site is the advisory practice: data quality, data standards, and model evaluation.
 
 It is a static Astro site, deployed to GitHub Pages on every push to `main`.
 
@@ -14,7 +14,7 @@ What is intentionally unspecified, and should stay that way until it is real:
 - No metrics, percentages, or performance claims
 - No team list or biographies
 
-Elvis Zhang is named only as the person at `elvis@covelointelligence.com`. The services describe kinds of consulting engagements in general terms. Replace that wording when the firm wants different language. Do not turn the page into a software product or a dataset catalog. The current copy says plainly that those are not for sale.
+The contact address is `contact@covelointelligence.com`. Do not put a person’s name or a location on the page. The services describe the advice in general terms. Replace that wording in `src/content/site.ts` when the firm wants different language.
 
 ## Logo
 

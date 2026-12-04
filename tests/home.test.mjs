@@ -10,21 +10,26 @@ test("custom domain file", () => {
 	assert.equal(cname, "covelointelligence.com");
 });
 
-test("home page states the consultancy and the contact", () => {
-	assert.match(html, /Consulting on AI data and evaluation/);
-	assert.match(html, /advisory firm/);
+test("home page states the position and the contact", () => {
+	assert.match(html, /A standard for the data\. A real test for the model\./);
+	assert.match(html, /We advise companies/);
 	assert.match(html, /Work with us/);
-	assert.match(html, /mailto:elvis@covelointelligence\.com/);
+	assert.match(html, /mailto:contact@covelointelligence\.com/);
 	assert.match(html, /Data quality/);
 	assert.match(html, /Data standards/);
 	assert.match(html, /Model evaluation/);
-	assert.match(html, /do not sell a software platform or datasets/);
 	assert.match(html, /Covelo Advisors Limited/);
-	assert.match(html, /Hong Kong/);
 });
 
-test("copy does not invent proof", () => {
+test("copy stays off the retired lines", () => {
 	const banned = [
+		/Hong Kong/i,
+		/Elvis/i,
+		/elvis@/i,
+		/consulting engagement/i,
+		/do not sell/i,
+		/do not hand over/i,
+		/not offering a benchmark/i,
 		/trusted by/i,
 		/our clients/i,
 		/customers include/i,
@@ -40,6 +45,6 @@ test("copy does not invent proof", () => {
 });
 
 test("canonical and title", () => {
-	assert.match(html, /<title>Covelo Intelligence — Consulting on AI data and evaluation<\/title>/);
+	assert.match(html, /<title>Covelo Intelligence — Data standards and model evaluation<\/title>/);
 	assert.match(html, /rel="canonical" href="https:\/\/covelointelligence\.com\/"/);
 });
