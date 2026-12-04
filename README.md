@@ -1,6 +1,6 @@
 # Covelo Intelligence
 
-Public website for [Covelo Advisors Limited](https://covelointelligence.com). The brand is Covelo Intelligence. The site is the advisory practice: data quality, data standards, and model evaluation.
+Public website for [Covelo Advisors Limited](https://covelointelligence.com). The brand is Covelo Intelligence. The page describes the work: audits of training and evaluation data, data standards and provenance, and measurement of models on a team's real tasks.
 
 It is a static Astro site, deployed to GitHub Pages on every push to `main`.
 
@@ -14,7 +14,7 @@ What is intentionally unspecified, and should stay that way until it is real:
 - No metrics, percentages, or performance claims
 - No team list or biographies
 
-The contact address is `contact@covelointelligence.com`. Do not put a person’s name or a location on the page. The services describe the advice in general terms. Replace that wording in `src/content/site.ts` when the firm wants different language.
+The contact address is `contact@covelointelligence.com`. Do not put a person’s name or a location on the page. Replace the public sentences in `src/content/site.ts` when the firm wants different language.
 
 ## Logo
 

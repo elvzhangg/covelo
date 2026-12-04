@@ -6,7 +6,7 @@ When a page-level note exists under `design-system/pages/`, it overrides this fi
 
 ## Offer, stated in the interface
 
-The hero is a positioning line about data and evaluation, not a label that says consulting. The advisory nature shows up in the lede, the services, and the “Work with us” mailto. Do not repeat “consulting engagement,” and do not add lines about what the firm does not sell.
+The hero is a positioning line about data and evaluation. The lede and the services describe the work itself: auditing training and evaluation data, defining standards and provenance, designing domain evals, measuring a model on a team’s real tasks. Do not announce the practice, the engagement, or what the firm does not sell.
 
 Do not add pricing tables, signup forms, dashboards, or dataset browsers. Do not put a city, a country, or a person’s name on the page. The contact address is `contact@covelointelligence.com`.
 

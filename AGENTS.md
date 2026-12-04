@@ -6,19 +6,19 @@ Before editing, read `design-system/MASTER.md` and `src/content/site.ts`.
 
 ## What this site is
 
-Covelo advises on three things:
+The public work is concrete:
 
-- AI data quality
-- Data standards
-- Model evaluation
+- Audits of training and evaluation data
+- Standards and provenance for that data
+- Domain evals and benchmarks that measure a model on a team's real tasks
 
-The hero states the position. The lede, the services, and the mailto say that the work is advice. The point-of-view section is the thinking behind that advice.
+Describe that work directly. Do not announce that the firm advises, and do not describe the engagement instead of the work.
 
 ## Boundaries
 
 1. Keep every public sentence in `src/content/site.ts`. Components render that file. Do not hard-code new claims in markup.
 2. Do not invent clients, customer logos, metrics, percentages, case studies, headcount, or team biographies.
-3. Do not add denials about software, platforms, benchmarks, or datasets. Describe the advice.
+3. Do not add denials about software, platforms, or datasets. Describe the work.
 4. The published contact is `contact@covelointelligence.com`. Do not name a person, and do not add a location.
 5. Do not copy text, logos, or assets from other companies, including Standard Data, Vals AI, Applied Compute, or Pipeline Lab. The mark in `public/brand/` is original. Keep it that way.
 6. Follow `design-system/MASTER.md` for color, type, and layout. Do not introduce a second visual system.

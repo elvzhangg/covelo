@@ -12,7 +12,10 @@ test("custom domain file", () => {
 
 test("home page states the position and the contact", () => {
 	assert.match(html, /A standard for the data\. A real test for the model\./);
-	assert.match(html, /We advise companies/);
+	assert.match(
+		html,
+		/We audit training and evaluation data, define the standards and provenance behind it, and design the tests that measure a model on a team(?:'|&#39;)s real tasks\./,
+	);
 	assert.match(html, /Work with us/);
 	assert.match(html, /mailto:contact@covelointelligence\.com/);
 	assert.match(html, /Data quality/);
@@ -27,6 +30,11 @@ test("copy stays off the retired lines", () => {
 		/Elvis/i,
 		/elvis@/i,
 		/consulting engagement/i,
+		/the practice is/i,
+		/we advise/i,
+		/leaves with/i,
+		/the engagement is/i,
+		/behind the advice/i,
 		/do not sell/i,
 		/do not hand over/i,
 		/not offering a benchmark/i,
