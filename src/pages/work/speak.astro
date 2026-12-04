@@ -1,0 +1,35 @@
+---
+import { site } from "../../content/site";
+import Base from "../../layouts/Base.astro";
+
+const page = site.speak;
+---
+
+<Base title={page.title} description={page.description}>
+	<article class="hero" aria-labelledby="speak-title">
+		<div class="frame">
+			<p class="eyebrow">{page.eyebrow}</p>
+			<h1 id="speak-title">{page.name}</h1>
+			<div class="prose speak-copy">
+				{page.context.map((paragraph) => <p>{paragraph}</p>)}
+			</div>
+			<h2>{page.workTitle}</h2>
+			<div class="prose speak-copy">
+				{page.work.map((paragraph) => <p>{paragraph}</p>)}
+			</div>
+			<p class="case-link">
+				<a class="quiet" href="/">{page.back}</a>
+			</p>
+		</div>
+	</article>
+</Base>
+
+<style>
+	.speak-copy {
+		margin-top: 1.35rem;
+	}
+
+	h2 {
+		margin-top: 2.5rem;
+	}
+</style>

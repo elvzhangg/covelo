@@ -248,12 +248,47 @@ h2 {
 	line-height: 1.15;
 }
 
-.service p {
+.service p,
+.service ul {
 	max-width: 40rem;
 	margin: 0;
 	color: var(--ink-soft);
 	font-size: 0.98rem;
 	line-height: 1.6;
+}
+
+.service ul {
+	margin-top: 0.85rem;
+	padding: 0;
+	list-style: none;
+}
+
+.service ul li + li {
+	margin-top: 0.4rem;
+}
+
+.case-link {
+	margin: 1.35rem 0 0;
+}
+
+.case-link a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	min-height: 44px;
+	font-weight: 520;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.case-link svg {
+	width: 0.9rem;
+	height: 0.9rem;
+	transition: transform 160ms ease;
+}
+
+.case-link a:hover svg {
+	transform: translate(2px, -2px);
 }
 
 .lines {
@@ -353,7 +388,8 @@ h2 {
 		transition: none;
 	}
 
-	.button:hover svg {
+	.button:hover svg,
+	.case-link a:hover svg {
 		transform: none;
 	}
 }

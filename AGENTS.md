@@ -1,23 +1,22 @@
 # Covelo Intelligence — working rules
 
-Public site for Covelo Advisors Limited, under the Covelo Intelligence brand. The site is a one-page homepage. It deploys to GitHub Pages at https://covelointelligence.com.
+Public site for Covelo Advisors Limited, under the Covelo Intelligence brand. It deploys to GitHub Pages at https://covelointelligence.com.
 
 Before editing, read `design-system/MASTER.md` and `src/content/site.ts`.
 
 ## What this site is
 
-The public work is concrete:
+Two lines of work, described directly:
 
-- Audits of training and evaluation data
-- Standards and provenance for that data
-- Domain evals and benchmarks that measure a model on a team's real tasks
+- Data and evaluation: audits of training and evaluation data, standards and provenance, evals on real tasks
+- Applied AI research alignment: how a product is used, turned into research priorities, alignment targets, evaluation criteria, and go-to-market decisions
 
-Describe that work directly. Do not announce that the firm advises, and do not describe the engagement instead of the work.
+Speak is the only case study, and only as written in `src/content/site.ts`. Do not add metrics, quotes, outcomes, dates, or named people. Do not use Speak's logo or other trademarked assets.
 
 ## Boundaries
 
-1. Keep every public sentence in `src/content/site.ts`. Components render that file. Do not hard-code new claims in markup.
-2. Do not invent clients, customer logos, metrics, percentages, case studies, headcount, or team biographies.
+1. Keep every public sentence in `src/content/`. Components render those files. Do not hard-code new claims in markup.
+2. Do not invent clients, customer logos, metrics, percentages, headcount, or team biographies. Do not add a case study the owner has not confirmed.
 3. Do not add denials about software, platforms, or datasets. Describe the work.
 4. The published contact is `contact@covelointelligence.com`. Do not name a person, and do not add a location.
 5. Do not copy text, logos, or assets from other companies, including Standard Data, Vals AI, Applied Compute, or Pipeline Lab. The mark in `public/brand/` is original. Keep it that way.

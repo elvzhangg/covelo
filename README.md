@@ -1,6 +1,6 @@
 # Covelo Intelligence
 
-Public website for [Covelo Advisors Limited](https://covelointelligence.com). The brand is Covelo Intelligence. The page describes the work: audits of training and evaluation data, data standards and provenance, and measurement of models on a team's real tasks.
+Public website for [Covelo Advisors Limited](https://covelointelligence.com). The brand is Covelo Intelligence. The page describes two lines of work: data and evaluation, and applied alignment of research and models to real use. The Speak note is the only case study.
 
 It is a static Astro site, deployed to GitHub Pages on every push to `main`.
 

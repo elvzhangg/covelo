@@ -20,24 +20,42 @@ import Base from "../layouts/Base.astro";
 		</div>
 	</section>
 
-	<section class="section" id={site.services.id} aria-labelledby="services-title">
+	<section class="section" id={site.practices.id} aria-labelledby="work-title">
 		<div class="frame">
-			<p class="section-label">{site.services.label}</p>
-			<h2 id="services-title">{site.services.title}</h2>
-			<p class="intro">{site.services.intro}</p>
+			<p class="section-label">{site.practices.label}</p>
+			<h2 id="work-title">{site.practices.title}</h2>
 			<ol class="services">
 				{
-					site.services.items.map((item, index) => (
+					site.practices.items.map((item, index) => (
 						<li class="service">
 							<span class="service-index">{String(index + 1).padStart(2, "0")}</span>
 							<div>
 								<h3>{item.title}</h3>
 								<p>{item.text}</p>
+								<ul>
+									{item.points.map((point) => (
+										<li>{point}</li>
+									))}
+								</ul>
 							</div>
 						</li>
 					))
 				}
 			</ol>
+		</div>
+	</section>
+
+	<section class="section" id={site.selected.id} aria-labelledby="selected-title">
+		<div class="frame">
+			<p class="section-label">{site.selected.label}</p>
+			<h2 id="selected-title">{site.selected.title}</h2>
+			<p class="intro">{site.selected.text}</p>
+			<p class="case-link">
+				<a class="quiet" href={site.selected.href}>
+					{site.selected.link}
+					<Arrow />
+				</a>
+			</p>
 		</div>
 	</section>
 
