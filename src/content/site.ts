@@ -12,7 +12,7 @@ export const site = {
 	url: "https://covelointelligence.com",
 	domain: "covelointelligence.com",
 	email: "contact@covelointelligence.com",
-	title: "Covelo Intelligence — Evaluating and Aligning AI for Real-World Use",
+	title: "Covelo Intelligence — Real-World Readiness for AI Products",
 	description:
 		"Audits, standards, and evals for the data models train and get tested on. Research priorities, alignment targets, and launch criteria set by a product's language, market, and users.",
 	cta: {
@@ -55,7 +55,7 @@ export const site = {
 	},
 	hero: {
 		eyebrow: "Covelo Advisors Limited",
-		title: "Evaluating and Aligning AI for Real-World Use",
+		title: "Real-World Readiness for AI Products",
 		lede: "A consultancy for teams building with AI: audits, standards, and evals for the data models train and get tested on, plus research priorities, alignment targets, and launch criteria set by a product's language, market, and users.",
 	},
 	areas: [
