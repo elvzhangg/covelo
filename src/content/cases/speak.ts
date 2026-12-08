@@ -8,18 +8,18 @@ export const speakCase = {
 	id: "selected",
 	label: "Selected work",
 	kicker: "Applied AI Research",
-	title: "Aligning Speak for Chinese learners and the China market",
+	title: "Taking Speak to China",
 	summary:
-		"Covelo worked alongside Speak's team on model evaluation and alignment for Chinese learners, and on how that evidence informed a China go-to-market.",
+		"Covelo worked alongside Speak's team on bringing an AI English tutor to mainland China: positioning, channels, localization, pricing, and launch sequencing, with Chinese-language evaluation behind the launch decision.",
 	href: "/work/speak",
 	link: "Read the note",
 	image: speakStudy,
 	imageAlt: "Abstract study: a spoken waveform beside the character for speech",
 	logo: "/logos/speak.svg",
 	logoAlt: "Speak",
-	pageTitle: "Aligning Speak for Chinese learners and the China market — Covelo Intelligence",
+	pageTitle: "Taking Speak to China — Covelo Intelligence",
 	description:
-		"How Covelo worked alongside Speak's team on Chinese-language evaluation, alignment, and a China go-to-market.",
+		"How Covelo worked alongside Speak's team on a go-to-market for mainland China, with Chinese-language evaluation setting the bar for launch.",
 	eyebrow: "Applied AI Research",
 	eyebrowHref: "/applied-research",
 	back: "Back to the homepage",
@@ -27,9 +27,9 @@ export const speakCase = {
 		{
 			heading: "Context",
 			paragraphs: [
-				"Speak is an AI app for learning to speak English. Lessons are built from phrases people actually use, practiced until those patterns feel natural, then tried in conversation with a tutor model that responds and comments on pronunciation and phrasing. It grew up in other markets, and those learners shaped what the models were asked to do.",
-				"The work with Covelo was about a different setting. Speak was expanding into mainland China, where the learners, the language around them, and what people expect of a speaking product are not the same. Many learners are Mandarin speakers meeting English, and the product has to make sense to people whose daily language and sense of tone are Chinese. A model that holds up in Speak's existing markets can still miss the errors a Mandarin speaker actually makes, the way a learner mixes Chinese and English in one attempt, the feedback they will trust, and the content that belongs in a lesson for this market.",
-				"Covelo worked alongside Speak's team. The engineering of the product stayed with Speak. Covelo's part was evaluation of the models, alignment of those models to how Chinese learners use the product, and market judgment drawn from the same evidence.",
+				"Speak is an AI app for learning to speak English. Lessons are built from phrases people actually use, practiced until those patterns feel natural, then tried in conversation with a tutor model that responds and comments on pronunciation and phrasing. It grew up in other markets, and those learners shaped both the product and the way it was sold.",
+				"The work with Covelo was about bringing that product into mainland China. English learning there is a crowded, long-established category, and the people deciding whether to try a speaking app, and whether to keep paying for it, are not the same as in Speak's existing markets. The question was not only whether the product works for Chinese learners, but how it should be presented, found, priced, and introduced so that it makes sense to them.",
+				"Covelo worked alongside Speak's team. The engineering of the product stayed with Speak. Covelo's part was the go-to-market thinking for China, and the evaluation work that told the team when the product was ready to meet that market.",
 			],
 		},
 		{
@@ -37,33 +37,49 @@ export const speakCase = {
 			paragraphs: [] as string[],
 			subsections: [
 				{
-					heading: "Evaluation",
+					heading: "Positioning",
 					paragraphs: [
-						"The evaluation was a design for Chinese-language tests that measure model behavior on real learner tasks, rather than a generic score of language ability. The tasks follow what people do in the product: attempt a phrase, receive a correction, try again, and hold a short conversation.",
-						"The tests look at errors Mandarin speakers tend to make in English, and at whether the model notices those errors rather than some other set of mistakes. They look at code-switching, when a learner moves between Chinese and English inside a single attempt. They look at feedback quality: whether a correction is specific enough to use, and whether it points at what the learner just did. Tone and register sit in the same measure, because a correction can be accurate and still be too blunt, too familiar, or too stiff. They also look at cultural and content appropriateness: whether examples and assumptions fit mainland China or have been carried over from somewhere else.",
-						"Together, that design is a shared way for Speak's team and Covelo to look at a model: the same tasks, the same kinds of failure, the same words for what went wrong.",
+						"Positioning started from who is choosing. Adult learners want to speak with confidence at work, while travelling, or in daily life, and many have studied English for years without much chance to say it out loud. For younger learners, a parent is often the one who judges the product and pays for it, and a parent weighs progress, structure, and trust differently from the learner. The work set out what Speak should mean to each group, and what it should not claim to be.",
 					],
 				},
 				{
-					heading: "Alignment",
+					heading: "How learners choose",
 					paragraphs: [
-						"Alignment turns that picture of use into targets the models are held to. The question is not an abstract idea of fluency. It is what Chinese learners actually do: which prompts they attempt, where they hesitate, how they mix languages, and what kind of response lets them go on.",
-						"Those observations become alignment targets. A change to a model is pointed at those targets, and a launch is judged by criteria that come from the same use. If a behavior matters in practice and the tests do not cover it, the tests are incomplete. If a test rewards something learners do not encounter, it does not belong in the bar for release. Covelo worked with Speak's team so the use and the criteria stay tied together.",
+						"Chinese users find, judge, and pay for learning apps in their own ways: through recommendations and content they already follow, through the platforms they use every day, and through comparisons with tutors, courses, and other apps they know. The work mapped how a learner or a parent moves from first hearing about a product to trusting it enough to pay, and where Speak needed to show up along that path. Channel and distribution choices followed from that map, weighing reach against the kind of trust each route builds.",
 					],
 				},
 				{
-					heading: "Market",
+					heading: "Localization",
 					paragraphs: [
-						"The China go-to-market work uses the same evidence. What to emphasize, what a learner in mainland China should meet first, and what the product should not promise were informed by how people use the speaking experience, not by a separate story about the market. Evaluation, alignment, and go-to-market are one thread. Usage tells the tests what to measure. The tests tell the models what they are held to. Both inform how the product should meet the market.",
+						"Localizing meant more than translating. The product experience, the onboarding, the lesson content, and the messaging around them were reviewed for whether they fit mainland China: the examples learners meet, the goals the product speaks to, the tone of its feedback, and the way it explains what speaking practice is for. Messaging was written for how Chinese learners and parents talk about learning English, rather than carried over from another market.",
+					],
+				},
+				{
+					heading: "Pricing and packaging",
+					paragraphs: [
+						"Pricing and packaging were shaped around how people in China expect to pay for learning, and what they compare a speaking app against. The work considered how to frame value for a learner paying for themselves and for a parent paying for a child, how trial and commitment should be structured, and how the offer should read next to familiar alternatives.",
+					],
+				},
+				{
+					heading: "Sequencing the launch",
+					paragraphs: [
+						"The launch was sequenced rather than switched on at once: which learners to reach first, which parts of the product to lead with, what to learn from early users before widening the audience, and what had to be true before each step. Each stage was tied to evidence from use, so the next decision rested on what learners actually did.",
+					],
+				},
+				{
+					heading: "Launch readiness",
+					paragraphs: [
+						"Supporting the market work, Covelo designed Chinese-language tests built from what learners do in the product: attempt a phrase, receive a correction, try again, and hold a short conversation. They look at the errors Mandarin speakers tend to make in English, at code-switching between Chinese and English inside a single attempt, at whether feedback is specific and pitched in the right tone, and at whether content fits mainland China.",
+						"Those observations became alignment targets and launch-readiness criteria. A model was not treated as ready because it looked strong in another market. It was ready when it met a shared standard drawn from Chinese learners using the product, so the market launch rested on evidence rather than impression.",
 					],
 				},
 			],
 		},
 		{
-			heading: "What it changed",
+			heading: "What it shows",
 			paragraphs: [
-				"The change is qualitative. There is a shared standard for what good means in Chinese for this product: which errors matter, how mixed-language speech should be handled, what feedback should feel like, and what content fits the market. Launch criteria are tied to that real use. A model is not treated as ready because it looks strong in another market, or because a general impression improved. It is ready when it meets the criteria that came from Chinese learners using the product.",
-				"That shared standard is what the work produced.",
+				"The go-to-market and the product were held to the same picture of Chinese learners: how they choose, how they speak, and what they need to hear. Positioning, channels, pricing, and the decision to launch all came from that picture.",
+				"A launch shaped by the market, the language, and the users is the kind of work Covelo does.",
 			],
 		},
 	],

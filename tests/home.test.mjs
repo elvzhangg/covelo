@@ -46,7 +46,7 @@ test("home hero spans both lines and the tabs are top-level links", () => {
 	assert.match(html, /Data &amp; Evaluation/);
 	assert.match(html, /Applied AI Research/);
 	assert.match(html, /Selected work/);
-	assert.match(html, /Aligning Speak for Chinese learners and the China market/);
+	assert.match(html, /Taking Speak to China/);
 	assert.match(html, /href="\/work\/speak"/);
 	assert.match(html, /Work alongside teams at/);
 	assert.match(html, /alt="Speak"/);
@@ -72,8 +72,10 @@ test("each area page marks its own tab", () => {
 });
 
 test("Speak note stays concrete and tied to applied research", () => {
-	assert.match(speak, /Aligning Speak for Chinese learners and the China market/);
+	assert.match(speak, /Taking Speak to China/);
 	assert.match(speak, /mainland China/);
+	assert.match(speak, /Positioning/);
+	assert.match(speak, /Sequencing the launch/);
 	assert.match(speak, /Chinese-language tests/);
 	assert.match(speak, /code-switching/);
 	assert.match(speak, /alignment targets/);
